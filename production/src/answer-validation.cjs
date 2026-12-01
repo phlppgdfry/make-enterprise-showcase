@@ -72,7 +72,7 @@ function validateAnswer(answer, knowledge, { question = "" } = {}) {
   }
   return answer;
 }
-function decodeAnswer(raw) {
+function decodeAnswer(raw, knowledge) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw))
     throw new Error("Invalid Make response object");
   const fields = ["status", "answer", "source", "quote"];
@@ -85,7 +85,16 @@ function decodeAnswer(raw) {
   return {
     status: raw.status,
     answer: raw.answer,
-    citations: raw.source ? [{ source: raw.source, quote: raw.quote }] : [],
+    citations: raw.source
+      ? [
+          {
+            source:
+              knowledge?.sources.find((s) => s.id === raw.source)?.url ||
+              raw.source,
+            quote: raw.quote,
+          },
+        ]
+      : [],
   };
 }
 module.exports = { validateAnswer, decodeAnswer };

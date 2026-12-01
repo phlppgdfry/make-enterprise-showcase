@@ -22,7 +22,8 @@ fs.writeFileSync(
     promptSha256: createHash("sha256")
       .update(knowledge.systemPrompt)
       .digest("hex"),
-    sources: knowledge.sources.map(({ url, text, ref, inline }) => ({
+    sources: knowledge.sources.map(({ id, url, text, ref, inline }) => ({
+      id,
       url,
       text,
       ref,

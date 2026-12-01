@@ -396,15 +396,31 @@ export function createApp({
         let answer;
         try {
           answer = validation.validateAnswer(
-            validation.decodeAnswer(raw),
+            validation.decodeAnswer(raw, knowledge),
             knowledge,
             { question: input.question },
           );
-        } catch {
+        } catch (validationError) {
+          const reasons = {
+            "Unverified quote or source": "citation_mismatch",
+            "Current question requires the current release source":
+              "source_version_mismatch",
+            "Incomplete citation pair": "incomplete_citation",
+            "Invalid native Make output fields": "native_shape_mismatch",
+          };
+          const reason = reasons[validationError.message] || "invalid_answer";
+          logger(
+            JSON.stringify({
+              requestId,
+              executionId: id,
+              event: "answer_validation_failed",
+              reason,
+            }),
+          );
           fail(
             502,
             "unverified_agent_answer",
-            "The answer failed source validation and has been withheld.",
+            `The answer failed source validation (${reason}) and has been withheld.`,
           );
         }
         result = {
