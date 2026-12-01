@@ -4,7 +4,7 @@
   "bytes": 124078,
   "sha256": "56ed9bfaae25a4ab86edf351e09910b7f575dcd8881cbb9f251472dd61e34e4d",
   "localSyncCopyVerified": true,
-  "remoteSyncVerified": false,
+  "remoteSyncVerified": true,
   "keyUploaded": false,
   "sharingChanged": false,
   "remoteFileObserved": true,
