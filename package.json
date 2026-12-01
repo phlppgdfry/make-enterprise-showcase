@@ -26,14 +26,15 @@
     "start:production": "node scripts/production-preview.mjs",
     "test:production": "node --test tests/production.test.js",
     "db:generate": "drizzle-kit generate --config=production/drizzle.config.cjs",
-    "format:check": "prettier --check production/src production/public production/db tests/production.test.js scripts/build-production.mjs scripts/production-preview.mjs scripts/production-smoke.mjs scripts/production-retention.mjs scripts/build-brand-assets.mjs scripts/public-assets.mjs scripts/verify-production-backup.mjs scripts/secure-production-backup.mjs scripts/verify-live-agent.mjs scripts/audit-live-make.mjs scripts/authorize-verification-budget.mjs",
+    "format:check": "prettier --check production/src production/public production/db tests/production.test.js scripts/build-production.mjs scripts/production-preview.mjs scripts/production-smoke.mjs scripts/production-retention.mjs scripts/build-brand-assets.mjs scripts/public-assets.mjs scripts/verify-production-backup.mjs scripts/secure-production-backup.mjs scripts/verify-live-agent.mjs scripts/audit-live-make.mjs scripts/authorize-verification-budget.mjs recovery/src recovery/schema.ts recovery/drizzle.config.cjs scripts/build-recovery.mjs tests/recovery.test.js",
     "smoke:production": "node scripts/production-smoke.mjs",
     "backup:verify": "node scripts/verify-production-backup.mjs",
     "test:browser": "playwright test",
     "backup:secure": "node scripts/secure-production-backup.mjs",
     "smoke:agent": "node scripts/verify-live-agent.mjs",
     "audit:make": "node scripts/audit-live-make.mjs",
-    "budget:authorize": "node scripts/authorize-verification-budget.mjs"
+    "budget:authorize": "node scripts/authorize-verification-budget.mjs",
+    "build:recovery": "node scripts/build-recovery.mjs"
   },
   "keywords": [
     "make",
