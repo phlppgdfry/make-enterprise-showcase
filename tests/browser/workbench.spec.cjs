@@ -199,3 +199,59 @@ test("provider fields are rendered as text and failed reauthentication clears CR
     await page.evaluate(() => localStorage.length + sessionStorage.length),
   ).toBe(0);
 });
+
+test("private credits pause unaffordable questions and a late response cannot restore them after locking", async ({
+  page,
+}) => {
+  let value = {
+    allocatedCredits: 46.07,
+    approvedLimitCredits: 50,
+    remainingAllocationCredits: 3.93,
+    normalReservationCredits: 7,
+    verificationReservationCredits: 5,
+  };
+  let release,
+    arrived,
+    finish,
+    delayed = false;
+  const requested = new Promise((resolve) => (arrived = resolve)),
+    finished = new Promise((resolve) => (finish = resolve));
+  await page.route("**/api/budget", async (r) => {
+    if (delayed) {
+      arrived();
+      await new Promise((resolve) => (release = resolve));
+      await r.fulfill({ json: value }).catch(() => {});
+      finish();
+    } else await r.fulfill({ json: value });
+  });
+  await start(page);
+  await unlock(page);
+  await expect(page.locator("#credit-state")).toContainText("3.93");
+  await expect(page.locator("#ask-button")).toBeDisabled();
+  value = {
+    ...value,
+    approvedLimitCredits: 75,
+    remainingAllocationCredits: 28.93,
+  };
+  await page.locator("#credit-refresh").click();
+  await expect(page.locator("#credit-state")).toContainText("28.93");
+  await expect(page.locator("#ask-button")).toBeEnabled();
+  delayed = true;
+  await page.locator("#credit-refresh").click();
+  await requested;
+  await page.getByRole("button", { name: "Lock", exact: true }).click();
+  release();
+  await finished;
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
+  await expect(page.locator("#credit-state")).toHaveText(
+    "Unlock operator access to view credit readiness.",
+  );
+  expect(
+    await page.evaluate(() => localStorage.length + sessionStorage.length),
+  ).toBe(0);
+});

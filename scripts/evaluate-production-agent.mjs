@@ -21,7 +21,7 @@ if (!process.argv.includes("--live")) {
       {
         mode: "plan",
         cases: selectedCases,
-        note: "No model calls. --live uses the authenticated backend, its unchanged 50-credit ledger and stable per-case idempotency keys.",
+        note: "No model calls. --live uses the authenticated backend, its owner-approved credit ledger and stable per-case idempotency keys.",
       },
       null,
       2,

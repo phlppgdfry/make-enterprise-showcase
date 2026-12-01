@@ -6,7 +6,9 @@ A traceable automation showcase by Philippe Godfroy: ask an actual Make knowledg
 
 [**Open the operational application**](https://make-enterprise-workbench-phlppgdfry.kippieg.chatgpt.site) · [Health](https://make-enterprise-workbench-phlppgdfry.kippieg.chatgpt.site/api/health) · [Current status and remaining work](docs/PRODUCTION-READINESS.md) · [Reference lab](https://phlppgdfry.github.io/make-enterprise-showcase/)
 
-## Version 2.4
+## Version 2.5
+
+Version 2.5 adds private credit readiness in the operator interface and an explicitly authorized 75-credit total cap. The protected approval operation preserves lifetime spending and audits the one-time increase. The source refresh and production acceptance are recorded separately after live verification; no purchase or automatic cleanup is introduced.
 
 Patch 2.4.2 adds authenticated AES-256-GCM backup files with isolated recovery verification ([secure backup CLI](docs/SECURE-BACKUP.md)). A separate operator-only fixed release probe reserves five credits and limits output to 1,200 tokens and one model iteration; normal arbitrary questions still reserve seven. The existing lifetime allowance remains 50. `npm run smoke:agent` and `npm run audit:make` default to plans; explicit `--live` is required for their documented network behavior. The scenario audit is read-only and never executes a scenario.
 

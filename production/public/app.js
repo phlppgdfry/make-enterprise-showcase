@@ -1,7 +1,8 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 let key = "",
-  session = 0;
+  session = 0,
+  credits = null;
 const pending = new Map(),
   requests = new Set();
 const publicPaths = new Set(["/api/health", "/api/status"]);
@@ -87,6 +88,67 @@ async function api(path, body) {
     requests.delete(controller);
   }
 }
+function renderCredits() {
+  const target = $("credit-state"),
+    button = $("ask-button");
+  if (!key) {
+    credits = null;
+    target.textContent = "Unlock operator access to view credit readiness.";
+    return;
+  }
+  const busy = $("agent-result").getAttribute("aria-busy") === "true";
+  button.disabled =
+    busy ||
+    !credits ||
+    credits.remainingAllocationCredits < credits.normalReservationCredits;
+  if (!credits) {
+    target.textContent = "Checking the private credit allowance…";
+    return;
+  }
+  const number = (n) =>
+    new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(n);
+  target.textContent =
+    `${number(credits.allocatedCredits)} of ${number(credits.approvedLimitCredits)} verification credits allocated; ${number(credits.remainingAllocationCredits)} available. ` +
+    (button.disabled && !busy
+      ? `New questions are paused: each requires a ${credits.normalReservationCredits}-credit reservation. Existing results remain available.`
+      : `A new question reserves ${credits.normalReservationCredits} credits; actual reported usage is reconciled separately.`);
+}
+async function refreshCredits() {
+  if (!key) {
+    renderCredits();
+    return;
+  }
+  const current = session;
+  credits = null;
+  $("credit-refresh").disabled = true;
+  renderCredits();
+  try {
+    const value = await api("/api/budget");
+    if (
+      ![
+        value.allocatedCredits,
+        value.approvedLimitCredits,
+        value.remainingAllocationCredits,
+        value.normalReservationCredits,
+      ].every((n) => Number.isFinite(n) && n >= 0) ||
+      value.normalReservationCredits === 0
+    )
+      throw Error("Invalid credit status");
+    if (current !== session) return;
+    credits = value;
+    renderCredits();
+  } catch {
+    if (current === session) {
+      credits = null;
+      $("credit-state").textContent =
+        "Credit readiness could not be verified. Check credits before starting a new question.";
+      $("ask-button").disabled = true;
+    }
+  } finally {
+    if (current === session) $("credit-refresh").disabled = false;
+  }
+}
+$("credit-refresh").addEventListener("click", refreshCredits);
 async function status() {
   $("status-refresh").disabled = true;
   try {
@@ -292,6 +354,7 @@ async function run(button, target, path, body) {
     if (current === session) {
       button.disabled = false;
       target.removeAttribute("aria-busy");
+      if (path === "/api/agent/ask") await refreshCredits();
     }
   }
 }
@@ -368,10 +431,11 @@ $("access-form").addEventListener("submit", async (e) => {
     await api("/api/workflows");
     if (current !== session) return;
     $("access-state").textContent = "Unlocked for this tab";
-    await history();
+    await Promise.all([history(), refreshCredits()]);
   } catch (e) {
     if (current !== session) return;
     key = "";
+    renderCredits();
     $("access-state").textContent = e.message;
   } finally {
     if (current === session) {
@@ -386,7 +450,7 @@ function lockView() {
   $("access-key").value = "";
   $("access-form").removeAttribute("aria-busy");
   for (const button of document.querySelectorAll(
-    "#access-form button,#ask-button,#research-button,#verify,#reconcile,#backup,#crm-form button",
+    "#access-form button,#ask-button,#credit-refresh,#research-button,#verify,#reconcile,#backup,#crm-form button",
   ))
     button.disabled = false;
   for (const id of [
@@ -400,6 +464,7 @@ function lockView() {
     $(id).replaceChildren();
     $(id).removeAttribute("aria-busy");
   }
+  renderCredits();
   history();
   $("crm-id").value = "";
   $("crm-confirm").checked = false;
@@ -543,6 +608,7 @@ $("reconcile").addEventListener("click", async () => {
   $("reconcile").disabled = true;
   try {
     const b = await api("/api/budget/reconcile", {});
+    await refreshCredits();
     if (current !== session) return;
     message(
       $("budget-result"),

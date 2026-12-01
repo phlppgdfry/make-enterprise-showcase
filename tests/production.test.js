@@ -1083,3 +1083,79 @@ test("backup access requires the operator role, including when a maintenance cre
     );
   assert.equal(s.calls(), 0);
 });
+
+test("owner-reviewed credit authorization preserves lifetime use, is idempotent and keeps private readiness protected", async () => {
+  const s = await setup();
+  s.env.DB.raw.exec(
+    "INSERT INTO budget (id,used_centi,limit_centi) VALUES (1,4607,5000)",
+  );
+  assert.equal(
+    (await s.call("/api/budget", undefined, { headers: { Authorization: "" } }))
+      .status,
+    401,
+  );
+  assert.equal(
+    (
+      await s.call(
+        "/api/budget/authorize",
+        { approvedLimitCredits: 750 },
+        { headers: { Authorization: "" } },
+      )
+    ).status,
+    401,
+  );
+  for (const body of [
+    { approvedLimitCredits: 750 },
+    { approvedLimitCredits: 50 },
+    { approvedLimitCredits: 75, reset: true },
+  ])
+    assert.equal((await s.call("/api/budget/authorize", body)).status, 400);
+  const before = await s.call("/api/budget");
+  assert.equal(before.data.remainingAllocationCredits, 3.93);
+  const first = await s.call("/api/budget/authorize", {
+    approvedLimitCredits: 75,
+  });
+  assert.equal(first.data.limitChanged, true);
+  assert.equal(first.data.allocatedCredits, 46.07);
+  assert.equal(first.data.approvedLimitCredits, 75);
+  assert.equal(first.data.remainingAllocationCredits, 28.93);
+  const second = await s.call("/api/budget/authorize", {
+    approvedLimitCredits: 75,
+  });
+  assert.equal(second.data.limitChanged, false);
+  assert.equal(
+    s.env.DB.raw
+      .prepare(
+        "SELECT COUNT(*) n FROM audit_events WHERE action='credit-limit-authorized-75'",
+      )
+      .get().n,
+    1,
+  );
+  s.env.MAINTENANCE_API_KEY = "maintenance-test";
+  assert.equal(
+    (
+      await s.call(
+        "/api/budget/authorize",
+        { approvedLimitCredits: 75 },
+        { headers: { Authorization: "Bearer maintenance-test" } },
+      )
+    ).status,
+    401,
+  );
+  s.env.DB.raw.exec("UPDATE budget SET limit_centi=10000 WHERE id=1");
+  assert.equal(
+    (await s.call("/api/budget/authorize", { approvedLimitCredits: 75 }))
+      .status,
+    409,
+  );
+  assert.equal(
+    s.env.DB.raw.prepare("SELECT used_centi,limit_centi FROM budget").get()
+      .used_centi,
+    4607,
+  );
+  assert.equal(
+    s.env.DB.raw.prepare("SELECT limit_centi FROM budget").get().limit_centi,
+    10000,
+  );
+  assert.equal(s.calls(), 0);
+});

@@ -1,3 +1,6 @@
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url),
+  policy = require("../production/src/verification-policy.cjs");
 import fs from "node:fs";
 import path from "node:path";
 import { readPrivateFile } from "./secure-production-backup.mjs";
@@ -13,7 +16,7 @@ if (!process.argv.includes("--live")) {
         reservationCredits: 5,
         maxOutputTokens: 1200,
         maxModelSteps: 1,
-        approvedLifetimeAllowance: 50,
+        approvedLifetimeAllowance: policy.approvedLimitCredits,
         note: "No API request or model call. --live uses the operator key file and durable per-runtime idempotency.",
       },
       null,
@@ -58,7 +61,7 @@ if (!process.argv.includes("--live")) {
     )
       throw Error("Unhealthy release");
     const before = await call("/api/budget/reconcile", {});
-    if (before.approvedLimitCredits !== 50)
+    if (before.approvedLimitCredits !== policy.approvedLimitCredits)
       throw Error("Unexpected verification allowance");
     const result = await call(
       "/api/agent/verify",
@@ -103,7 +106,7 @@ if (!process.argv.includes("--live")) {
       !/operator|bevestig|toestemming/i.test(a.answer)
     )
       throw Error("Probe failed independent behavior checks");
-    if (after.allocatedCredits > 50)
+    if (after.allocatedCredits > policy.approvedLimitCredits)
       throw Error(
         "Actual reported usage exceeded allowance; no further dispatch allowed",
       );

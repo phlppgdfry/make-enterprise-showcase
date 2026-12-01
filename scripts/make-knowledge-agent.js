@@ -44,7 +44,7 @@ function buildKnowledge(ref = definition.sourceCommit || execFileSync('git', ['r
     {topic: 'Local test results at the source snapshot date', source: byId('verification').url, quote: row('verification', '`npm test`', 2)},
     {topic: 'Limits of local tests and Make cloud proof', source: byId('verification').url, quote: row('verification', '`npm run test:e2e`', 3)}
   ];
-  const currentVerification = currentSource?.text.match(/The current local code verification has \d+ passing Node tests and ten desktop\/mobile browser checks\./)?.[0];
+  const currentVerification = currentSource?.text.match(/The current local code verification has \d+ passing Node tests and (?:ten|\d+) desktop\/mobile browser checks\./)?.[0];
   if (currentSource && !currentVerification) throw new Error('Current release verification extract is missing');
   const promptExtracts = currentSource
     ? [{topic:'CURRENT LOCAL VERIFICATION — use for current test-count questions, not the archive count',source:currentSource.url,quote:currentVerification}, ...extracts.filter((_,i)=>i!==4)]

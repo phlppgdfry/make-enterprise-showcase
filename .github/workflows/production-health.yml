@@ -1,6 +1,11 @@
 name: Public production health
 on:
   workflow_dispatch:
+    inputs:
+      notification_test:
+        description: "Intentionally fail once to test the owner's email notification route"
+        type: boolean
+        default: false
   schedule:
     - cron: '17 */6 * * *'
 permissions:
@@ -16,3 +21,8 @@ jobs:
           node-version: 22.x
       - name: Verify public deployment without metered AI calls
         run: node scripts/production-smoke.mjs
+      - name: Owner-requested notification delivery test
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.notification_test }}
+        run: |
+          echo "Owner-requested notification test. This intentional failure is not a production outage." >> "$GITHUB_STEP_SUMMARY"
+          exit 1

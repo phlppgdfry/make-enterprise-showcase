@@ -1,3 +1,4 @@
+import verificationPolicy from "./verification-policy.cjs";
 import {
   VERIFICATION_RESERVATION,
   VERIFICATION_QUESTION,
@@ -562,6 +563,21 @@ export function createApp({
       201,
     );
   }
+  async function creditStatus(db) {
+    const current = await db
+      .prepare("SELECT used_centi,limit_centi FROM budget WHERE id=1")
+      .first();
+    const used = current?.used_centi || 0,
+      limit = current?.limit_centi ?? 5000;
+    return {
+      allocatedCredits: used / 100,
+      approvedLimitCredits: limit / 100,
+      remainingAllocationCredits: Math.max(0, limit - used) / 100,
+      ownerApprovedCapCredits: verificationPolicy.approvedLimitCredits,
+      normalReservationCredits: 7,
+      verificationReservationCredits: VERIFICATION_RESERVATION / 100,
+    };
+  }
   return async (req, env, ctx = {}) => {
     const started = Date.now(),
       requestId = crypto.randomUUID(),
@@ -892,6 +908,73 @@ export function createApp({
           } else if (path.startsWith("/api/crm/")) {
             requireCRM(env);
             fail(404, "not_found", "CRM route not found.");
+          } else if (req.method === "GET" && path === "/api/budget") {
+            response = json(await creditStatus(env.DB));
+          } else if (
+            req.method === "POST" &&
+            path === "/api/budget/authorize"
+          ) {
+            const input = await bodyOf(req);
+            strict(input, ["approvedLimitCredits"]);
+            if (
+              input.approvedLimitCredits !==
+              verificationPolicy.approvedLimitCredits
+            )
+              fail(
+                400,
+                "approval_mismatch",
+                "Requested limit must match the owner's reviewed approval.",
+              );
+            const current = await creditStatus(env.DB);
+            if (
+              ![
+                verificationPolicy.previousLimitCredits,
+                verificationPolicy.approvedLimitCredits,
+              ].includes(current.approvedLimitCredits)
+            )
+              fail(
+                409,
+                "budget_limit_conflict",
+                "Review the existing limit before changing it.",
+              );
+            const now = Date.now();
+            const result = await env.DB.batch([
+              env.DB.prepare(
+                "INSERT INTO budget (id) VALUES (1) ON CONFLICT(id) DO NOTHING",
+              ),
+              env.DB.prepare(
+                "INSERT INTO audit_events (id,request_id,actor,action,outcome,execution_id,created_at,expires_at) SELECT ?,?,'operator',?,'succeeded',NULL,?,? FROM budget WHERE id=1 AND limit_centi=?",
+              ).bind(
+                crypto.randomUUID(),
+                requestId,
+                "credit-limit-authorized-" +
+                  verificationPolicy.approvedLimitCredits,
+                now,
+                now + TTL,
+                verificationPolicy.previousLimitCredits * 100,
+              ),
+              env.DB.prepare(
+                "UPDATE budget SET limit_centi=? WHERE id=1 AND limit_centi=?",
+              ).bind(
+                verificationPolicy.approvedLimitCredits * 100,
+                verificationPolicy.previousLimitCredits * 100,
+              ),
+            ]);
+            const after = await creditStatus(env.DB);
+            if (
+              after.approvedLimitCredits !==
+              verificationPolicy.approvedLimitCredits
+            )
+              fail(
+                409,
+                "budget_limit_conflict",
+                "The current limit needs operator review.",
+              );
+            response = json({
+              ...after,
+              limitChanged: result[2].meta.changes === 1,
+              approvalDate: verificationPolicy.approvedOn,
+            });
           } else if (
             req.method === "POST" &&
             path === "/api/budget/reconcile"
