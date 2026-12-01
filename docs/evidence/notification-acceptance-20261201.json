@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-01",
+  "channel": "GitHub Actions email",
+  "verifiedPrimaryAddressMatchesApprovedRecipient": true,
+  "emailNotificationsEnabled": true,
+  "failedWorkflowsOnly": true,
+  "testRun": "https://github.com/phlppgdfry/make-enterprise-showcase/actions/runs/46586430941",
+  "realHealthStep": "success",
+  "notificationTestStep": "intentional failure",
+  "mailboxReceipt": "confirmed by owner in this conversation",
+  "recipientAddressPublished": false,
+  "newMessagingProviderCreated": false
+}
