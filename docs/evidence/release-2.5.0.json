@@ -1,0 +1,39 @@
+{
+  "release": "2.5.0",
+  "runtimeCommit": "b9f39d47d8d550789c11db485a4a5d69a60d16a8",
+  "artifactCommit": "a5d23de5194fc529c5d582eff66756f39d04af89",
+  "version": 17,
+  "deployment": {
+    "id": "appgdep_6b0ee7f940dc819191a5daa9d02d3ee2",
+    "project_id": "appgprj_6aefbbe5a6ac8191b3edbcdcc0566df1",
+    "title": "Make Enterprise Workbench",
+    "version_id": "appgprj_6aefbbe5a6ac8191b3edbcdcc0566df1~appgver_27453a6981948191b3c79486012b6803",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://make-enterprise-workbench-phlppgdfry.kippieg.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "site---6aefbbe5a6ac8191b3edbcdcc0566df1",
+    "failure_message": null,
+    "env_set_revision": 3,
+    "updated_at": "2026-12-01T15:30:14.821781+00:00"
+  },
+  "tests": {
+    "node": 133,
+    "localBrowser": 12,
+    "liveAgent": 8,
+    "publicBrowser": "pass",
+    "dependencyVulnerabilities": 0
+  },
+  "ledger": {
+    "used": 62.02,
+    "approved": 75,
+    "remaining": 12.98
+  },
+  "ci": {
+    "validate": "https://github.com/phlppgdfry/make-enterprise-showcase/actions/runs/46679093166",
+    "browser": "https://github.com/phlppgdfry/make-enterprise-showcase/actions/runs/46679093967",
+    "pages": "https://github.com/phlppgdfry/make-enterprise-showcase/actions/runs/46679090234",
+    "publicHealth": "https://github.com/phlppgdfry/make-enterprise-showcase/actions/runs/46680386666"
+  }
+}

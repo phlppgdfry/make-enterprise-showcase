@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-01T15:32:42.981Z",
+  "runtimeCommit": "b9f39d47d8d550789c11db485a4a5d69a60d16a8",
+  "source": "actual public Chromium browser and backend; real stored Make answer replay; no provider mocks",
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "currentCitationRendered": true,
+  "executionId": "bcd44fe8-b660-4a86-b124-60e801968411",
+  "replayed": true,
+  "meteredModelCalls": 0,
+  "crmWrites": 0,
+  "operatorKeyClearedOnLock": true,
+  "privateCreditLimitVisibleAfterUnlock": true,
+  "privateCreditStateClearedOnLock": true,
+  "horizontalMobileOverflow": false,
+  "pageErrors": [],
+  "networkFailures": []
+}

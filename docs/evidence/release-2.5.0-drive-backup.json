@@ -1,0 +1,14 @@
+{
+  "copiedAt": "2026-12-01T15:37:43.775473+00:00",
+  "encryptedFile": "release-20261201-final.sealed-backup.json",
+  "bytes": 169966,
+  "sha256": "4b1440aa8da99ef93f202efeb21f231f9a0c3da00163fd4fb2f1a988ff9b2ca4",
+  "localSyncCopyVerified": true,
+  "remoteSyncVerified": true,
+  "keyUploaded": false,
+  "sharingChanged": false,
+  "independentKeyEscrowConfigured": false,
+  "remoteFileObserved": true,
+  "ownerOnlyAccessObserved": true,
+  "remoteDownloadChecksumVerified": false
+}

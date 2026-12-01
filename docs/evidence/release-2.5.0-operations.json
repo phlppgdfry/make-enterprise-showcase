@@ -1,0 +1,96 @@
+{
+  "checkedAt": "2026-12-01T15:34:05.799Z",
+  "localAuditDate": "2026-12-01",
+  "health": {
+    "status": "healthy",
+    "storage": "D1",
+    "sourceCommit": "b9f39d47d8d550789c11db485a4a5d69a60d16a8",
+    "knowledgeCommit": "2cfe2004758776791d70b3b251e35c737a51c8c4"
+  },
+  "agent": {
+    "id": "0a8be23e-73f4-4856-9b7b-f2932f82e84a",
+    "name": "Make Repo Kennisagent",
+    "model": "medium",
+    "knowledgeDocuments": 7,
+    "sourceCommit": "2cfe2004758776791d70b3b251e35c737a51c8c4",
+    "archiveCommit": "885c72b6a247ef9f9aabe7bc540339888397f403",
+    "inlineAddendum": true,
+    "readOnly": true
+  },
+  "scenarios": [
+    {
+      "id": 8199349,
+      "name": "02 - High-Throughput Idempotent Webhook Engine & Dead Letter Queue (DLQ)",
+      "active": true,
+      "linked": true
+    },
+    {
+      "id": 8199345,
+      "name": "01 - Autonomous Multi-Tool AI Agent & Human-in-the-Loop Orchestrator",
+      "active": false,
+      "linked": false
+    },
+    {
+      "id": 8199351,
+      "name": "03 - Bi-Directional CRM & Billing Differential Sync Engine",
+      "active": false,
+      "linked": false
+    },
+    {
+      "id": 8199353,
+      "name": "04 - Self-Healing ETL Pipeline with Rate-Limit Governor & Transaction Rollback",
+      "active": false,
+      "linked": false
+    },
+    {
+      "id": 8199357,
+      "name": "05 - Multi-Tenant Enterprise Knowledge RAG Engine",
+      "active": false,
+      "linked": false
+    }
+  ],
+  "backupRecovery": {
+    "verified": true,
+    "mode": "isolated in-memory SQLite restore; no hosted writes",
+    "sourceCommit": "b9f39d47d8d550789c11db485a4a5d69a60d16a8",
+    "backupCreatedAt": "2026-12-01T15:34:04.384Z",
+    "checksum": "ea29c1d69ffeabdb27c63b172611bea0c00888a8468b80c7b2fe2824871ff069",
+    "rows": {
+      "budget": 1,
+      "executions": 50,
+      "audit_events": 183,
+      "leads": 3,
+      "integration_cache": 2
+    },
+    "budget": {
+      "used_centi": 6202,
+      "limit_centi": 7500
+    }
+  },
+  "crm": {
+    "provider": "HubSpot",
+    "mode": "test-only",
+    "readVerified": true,
+    "observedAt": "2026-12-01T15:34:03.324Z"
+  },
+  "contactReadback": {
+    "status": 404,
+    "verified": false,
+    "errorCode": "crm_contact_not_owned"
+  },
+  "ledger": {
+    "allocatedCredits": 62.02,
+    "approvedLimitCredits": 75,
+    "remainingAllocationCredits": 12.98,
+    "limitChanged": false
+  },
+  "expiredReplay": {
+    "tested": true,
+    "status": 410,
+    "code": "idempotency_expired",
+    "privateResultReturned": false
+  },
+  "meteredModelCalls": 0,
+  "crmWrites": 0,
+  "automaticCleanupActivated": false
+}

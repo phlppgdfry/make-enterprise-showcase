@@ -1,47 +1,46 @@
 # Current readiness and remaining work
 
-Updated 25 November 2026 after fresh scoped-key inference, authenticated local backup/recovery and live scenario preflight. The public showcase is deployed and its controlled operational flows are verified. The full enterprise mission still has external dependencies; no complete-production claim is made.
+Updated **1 December 2026**. The controlled public showcase is verified; the original unrestricted enterprise mission remains partially complete. [Current acceptance](PRODUCTION-ACCEPTANCE.md) provides the exact evidence and historical failures.
 
-## Verified and completed
+## Completed and verified
 
-| Capability | Evidence and boundary |
+| Capability | Actual status and boundary |
 | --- | --- |
-| HubSpot CRM | Real create, duplicate lookup, separate update and readback passed for marked test contact `936971617524`; independently observed in the owner's logged-in account. Customer operations remain blocked by the application policy |
-| Credential handling | Dedicated HubSpot key has only contact read/write scopes and is an encrypted Sites serversecret. No key in Git/browser; temporary transfer file removed |
-| Browser CI | Ten desktop/mobile Chromium checks passed locally and in GitHub Actions. Provider fixtures are explicit; actual HubSpot proof is separate |
-| Regression/build/security | 132 Node tests passed, Worker built, formatting passed and dependency audit reported zero vulnerabilities for the current code. Actual HubSpot/Make/operator credential scan found zero matches |
-| Agent and research | Eight real current-version agent cases passed; current source citations and an actual RAG step were verified. Seven uploaded archive documents are preserved, with a separate immutable current-release addendum. Bounded public website research remains configured |
-| Scoped Make credential | Dedicated organization-bound token with only agent read/write and scenario read. Encrypted runtime secret; general CLI token retained; actual permitted/denied read checks and fresh bounded model inference passed |
-| Persistence and recovery tooling | D1 receipts/ledger and authenticated AES-256-GCM local backups are verified, including actual stored-artifact recovery, wrong-key/tamper rejection and preserved credits. Key and artifact are owner-only in separate local directories; no offsite or hosted restore is claimed |
+| Frontend/backend | Public Sites/Cloudflare Worker and D1, responsive desktop/mobile UI, favicon/touch/share assets, real errors, protected history and credit readiness |
+| Tests/CI | 133 Node tests and 12 desktop/mobile checks; runtime GitHub build/browser/Pages and normal production-health runs passed; zero reported dependency vulnerabilities |
+| Make knowledge agent | Eight fresh final-runtime acceptance cases, exact validated source citations and successful RAG tool use; seven archive documents preserved; reviewed current source at `2cfe2004758776791d70b3b251e35c737a51c8c4`; no mutation tools |
+| Credits | Explicit owner-approved 75 total, prior spend preserved; actual ledger **62.02 used, 12.98 remaining**. Private readiness, preallocation, idempotency, reconciliation and no automatic retries/purchases |
+| HubSpot | Fresh marked test contact `943101849812`: create/find duplicate/separately confirm update/readback passed through the actual public browser and backend. Customer operations remain blocked |
+| Research | Fresh allowlisted company homepage metadata and stored-record readback; actual observation timestamp retained. No inferred contacts or fit scores |
+| Credentials | Existing dedicated organization-bound Make key and contact-only HubSpot key remain encrypted server secrets; no general CLI-token replacement or scope expansion |
+| Recovery/offsite | Final authenticated encrypted artifact recovered into isolated local SQLite, including 54 executions and ledger 6202/7500; encrypted cloud copy observed as owner-private in approved Drive. Key remains separately on Mac |
+| Incident notification | Approved recipient confirmed receiving the deliberate GitHub Actions test-failure email; real health step and subsequent normal health run passed. No new messaging provider |
 
 Live: https://make-enterprise-workbench-phlppgdfry.kippieg.chatgpt.site
 
-Evidence: [current acceptance](PRODUCTION-ACCEPTANCE.md), [current runtime, model and recovery evidence](evidence/release-2.4.2.json), [scoped credential and deployment](evidence/make-runtime-credential.json), [HubSpot integration](HUBSPOT-INTEGRATION.md). Runtime source is `21038894ca4ec9331fe2b51c4519d1b7493e5d29`, Sites saved version 15, environment revision 3. Test/documentation-only follow-ups do not change that runtime.
+Runtime: `b9f39d47d8d550789c11db485a4a5d69a60d16a8`; Sites version **17**, environment **3**. Documentation-only delivery commits are traceably associated with this tested runtime. [Release evidence](evidence/release-2.5.0.json).
 
-## Still required for the full enterprise mission
+## Still required for the original full enterprise mission
 
-| Priority | Remaining task | Exact prerequisite and acceptance |
+| Priority | Open work | Exact missing prerequisite and acceptance |
 | --- | --- | --- |
-| P0 | Remaining legacy Make scenarios | Live preflight confirms a literal shared datastore key on the active scenario and missing external connection references on the inactive scenarios. Approve an isolated datastore/key policy, actual provider connections and Slack destinations/messages, then prove success/failure/duplicate behavior. No unsafe test was dispatched |
-| P0 | Managed hosted recovery | Sites/hosting-admin recovery capability and an approved isolated restore target. Current connected Sites tools expose database reads, not managed restore. Restore and verify data/lifetime credits without overwriting production; document recovery objectives and ownership |
-| P1 | Backup custody and alerts | Approved encrypted storage, key custody, retention and incident destination. Manual encrypted capture/local restore now passes; independent offsite custody is still missing; no unapproved storage upload, paging or scheduled deletion is activated |
-| P1 | Future model usage | Explicit new allowance decision before further inference. Lifetime reported use is 46.07/50 credits; 3.93 remaining is below the five-credit fixed verification and seven-credit normal allocations. Existing answer replays are free. No credit purchase or automatic increase |
+| P0 | Legacy Make scenario destinations/connections | An approved isolated datastore/key policy for active 8199349, actual external connections for 8199345/8199351/8199353/8199357, and specific approved Slack destinations/messages. Prove real success, failure and duplicate behavior per scenario without changing existing business records |
+| P0 | Managed hosted recovery drill | Hosting-admin/restore capability and an approved isolated hosted restore target; connected Sites tools expose database reads, not restore. Recover data and lifetime credits, verify isolation, agree recovery objectives and owner |
+| P1 | Independent key custody, retention and operational ownership | An approved separate device/custodian or secure key destination (current authorization keeps key on Mac), approved retention/archive policy and recovery owner. Current Drive ciphertext alone cannot recover after loss of the only key. No unapproved key upload or automatic deletion |
 
-The active webhook/datastore example has a literal shared write key and must be reviewed before any test that could modify existing records. The legacy HubSpot scenario includes Slack; the direct HubSpot approval does not authorize sending Slack messages. No scenario was silently activated or deleted.
+The five legacy blueprints were freshly inspected **without execution, activation or edits**. The active scenario has a literal shared datastore write key. Four inactive scenarios lack connection references; several include Slack, which direct HubSpot test approval does not authorize. The working direct HubSpot adapter is independent of that legacy scenario.
 
-## Conditional extensions
+## Conditional improvements
 
-- Multiple operators/customer records: choose an identity provider, individual sign-in, roles, revocation and per-user audit attribution. Current architecture intentionally has one operator and test records.
-- Broader prospecting: requires an authorized enrichment source, reviewed terms/privacy and evidence validation. Current research is public homepage metadata, not contact discovery or independent firmographics/ICP scoring.
-- Future knowledge updates: the agent uses an explicit version-pinned capability source, not automatic ingestion of every commit. New backup/probe operations are documented in the repository; expanding agent coverage requires a reviewed source refresh and funded acceptance.
-- Dutch interface/custom domain: useful optional presentation changes after the operational prerequisites. No domain or subscription is purchased.
+- Individual accounts/roles/revocation if multiple operators or customer records are introduced. Current single operator key is not multi-user access governance.
+- Broader company/contact enrichment requires an authorized provider, reviewed privacy/terms, source validation and approved data schema. Current website metadata is self-published information.
+- Future knowledge refreshes remain reviewed and version-pinned; no automatic ingestion of every commit. New model work must fit the remaining approved allocation or receive a new explicit limit decision.
+- A Dutch interface or custom domain is optional. No domain, provider account or subscription was purchased.
 
-## Important limits
+## Limits retained intentionally
 
-Seven-day visibility is not seven-day physical deletion. Automatic cleanup remains **off**, explicitly deferred by the owner. Expired rows/rate buckets accumulate, and private export fails beyond 1,000 rows/table or 5 MB. Local receipt expiry does not delete HubSpot contacts. An approved cleanup/archive decision is required before growth.
+Automatic cleanup remains **off**, explicitly deferred by the owner. Seven-day visibility does not physically delete D1 rows or HubSpot contacts. Export is bounded at 1,000 rows/table and 5 MB; a growth/retention decision is required before those limits. No scheduled backup or purge was activated.
 
-The raw backup checksum checks integrity, not authenticity. The new encrypted envelope provides authentication against tampering with a secret key, but is not a signature or independent key escrow. Local SQLite recovery is not hosted D1 point-in-time recovery. Source quotations establish provenance, not automatic semantic truth of an AI answer. A zero-vulnerability dependency audit is not a security certification or SLA.
+Offsite encrypted bytes and owner-only sharing were observed, but a checksum/restore of a separately downloaded cloud copy was not established. Local authenticated recovery is not hosted D1 recovery or independent key escrow. Exact source quotations establish provenance, not semantic entailment of every model sentence. Dependency and security checks are not a certification or SLA. The application credit ledger does not cap unrelated Make account activity.
 
-The approved 50-credit verification allowance is unchanged. Knowledge refresh attempts used 28.97 credits, earlier verification 15.19 and the fresh scoped-key probe 1.91: total 46.07. The fixed probe and its cost-free replay passed without a budget increase. No messaging API calls were made. The ledger controls this application's allocations, not unrelated Make account activity.
-
-Full enterprise verdict: **PARTIALLY COMPLETE — FURTHER WORK REQUIRED**. Controlled HubSpot CRM, browser CI, versioned knowledge and the dedicated Make credential are verified within the documented boundaries; the remaining prerequisites above stay explicit.
+**PARTIALLY COMPLETE — FURTHER WORK REQUIRED.** All newly authorized independent work above is delivered and verified; the three prerequisite groups remain explicit.

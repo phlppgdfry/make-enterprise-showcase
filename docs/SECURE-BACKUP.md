@@ -34,3 +34,7 @@ The authorized local release verification uses a key in the owner's private conf
 The export retains the existing limits of 1,000 rows/table and a five-MB table payload. Encryption adds bounded overhead; it does not remove those limits. Application-level recovery verifies schema, every restored row count and the lifetime credit ledger. A future hosted restore must preserve the ledger and run in an approved isolated destination first; this tool does not provide a D1 restore API.
 
 References: [Node.js authenticated encryption](https://nodejs.org/docs/latest-v24.x/api/crypto.html), [deployment/recovery operations](PRODUCTION-DEPLOYMENT.md).
+
+## Approved offsite delivery — 1 December 2026
+
+The owner approved an encrypted copy to the existing personal Drive account's private **Make Enterprise Backups** folder. The final encrypted artifact was copied through the authenticated desktop sync client, local bytes/checksum matched, and the cloud preview showed **private to owner only**. The key remained on the Mac. No sharing, storage purchase or automatic backup/deletion schedule was created. This manual delivery is separate from the CLI, which never uploads. Remote downloaded-byte verification and independent key escrow are not claimed. [Current evidence](evidence/release-2.5.0-drive-backup.json).

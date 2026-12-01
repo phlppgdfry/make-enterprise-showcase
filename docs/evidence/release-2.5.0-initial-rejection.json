@@ -1,0 +1,37 @@
+{
+  "verifiedAt": "2026-12-01T10:37:18.460Z",
+  "archiveCommit": "885c72b6a247ef9f9aabe7bc540339888397f403",
+  "currentSourceCommit": "2cfe2004758776791d70b3b251e35c737a51c8c4",
+  "results": [
+    {
+      "id": "workflows",
+      "question": "Welke drie workflows toont het referentielaboratorium op GitHub Pages en gebruikt die browserdemo een taalmodel?",
+      "expected": "answered",
+      "passed": false,
+      "executionId": "b519722d-c6fa-4369-9887-ab4a0be17dd5",
+      "iterationId": "2977ebc5-222c-425a-8275-f7c42cb47076",
+      "chargedCenticredits": 195,
+      "replayed": false,
+      "status": "failed",
+      "error": {
+        "code": "unverified_agent_answer",
+        "message": "The answer failed source validation and has been withheld."
+      }
+    }
+  ],
+  "meteredRequestsStarted": 1,
+  "runtimeCommit": "7fcdd8c14b72f896da4b5cc24f8d904ba1a8c399",
+  "startingLedger": {
+    "allocatedCredits": 46.07,
+    "approvedLimitCredits": 75,
+    "remainingAllocationCredits": 28.93,
+    "limitChanged": false
+  },
+  "finalLedger": {
+    "allocatedCredits": 48.02,
+    "approvedLimitCredits": 75,
+    "remainingAllocationCredits": 26.98,
+    "limitChanged": false
+  },
+  "failure": "Agent execution failed; review its receipt before retrying"
+}

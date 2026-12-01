@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-01T15:36:42.756Z",
+  "httpStatus": 201,
+  "execution": {
+    "id": "b73b5ed2-6bef-4b39-8e19-daef62a4b38d",
+    "workflow": "company-research",
+    "status": "succeeded",
+    "createdAt": "2026-12-01T15:36:41.877Z",
+    "updatedAt": "2026-12-01T15:36:42.181Z",
+    "result": {
+      "title": "Cloudflare: Build for the agent era",
+      "description": "Welcome to Cloudflare - Powering the next generation of applications",
+      "contacts": [],
+      "employeeCount": null,
+      "fitScore": null,
+      "limitations": [
+        "Website metadata only; claims have not been independently corroborated.",
+        "No person data, contact addresses or AI fit scores are inferred."
+      ],
+      "domain": "cloudflare.com",
+      "source": "https://www.cloudflare.com/",
+      "observedAt": "2026-12-01T15:36:42.089Z",
+      "evidence": [
+        {
+          "field": "title",
+          "quote": "Cloudflare: Build for the agent era",
+          "url": "https://www.cloudflare.com/"
+        },
+        {
+          "field": "description",
+          "quote": "Welcome to Cloudflare - Powering the next generation of applications",
+          "url": "https://www.cloudflare.com/"
+        }
+      ],
+      "leadId": "d7e2d084-9470-4697-85d8-4e73a860ba66",
+      "reused": false
+    },
+    "error": null,
+    "chargedCenticredits": null,
+    "upstreamId": null
+  },
+  "meteredModelCalls": 0,
+  "readbackVerified": true,
+  "harnessValidationPassed": true
+}

@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-01T15:38:37.281Z",
+  "eventCount": 11,
+  "outcomes": {
+    "ok": 10,
+    "canceled": 1
+  },
+  "errorLevelEvents": 0,
+  "rawLogsPublished": false
+}

@@ -1,0 +1,17 @@
+{
+  "agentId": "0a8be23e-73f4-4856-9b7b-f2932f82e84a",
+  "archiveCommit": "885c72b6a247ef9f9aabe7bc540339888397f403",
+  "currentSourceCommit": "2cfe2004758776791d70b3b251e35c737a51c8c4",
+  "uploadedDocuments": 7,
+  "inlineCurrentSources": 1,
+  "contextIdsUnchanged": true,
+  "beforePromptSha256": "8be41b1cece18ac9a5ac6720a4aabc7460f6f6977ed20a3381a225bd3eb255df",
+  "afterPromptSha256": "dc56d212c5ca157c5ebbf7e76accc94154e91b60bf297d0485e628a7d1e875ba",
+  "scenarioTools": 0,
+  "mcpTools": 0,
+  "model": "medium",
+  "maxTokens": 2400,
+  "modelCalls": 0,
+  "contextUploads": 0,
+  "updatedAt": "2026-12-01T15:30:25.051Z"
+}

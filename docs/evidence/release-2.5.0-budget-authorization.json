@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-01T10:36:13.767Z",
+  "before": {
+    "allocatedCredits": 46.07,
+    "approvedLimitCredits": 50,
+    "remainingAllocationCredits": 3.93,
+    "ownerApprovedCapCredits": 75,
+    "normalReservationCredits": 7,
+    "verificationReservationCredits": 5
+  },
+  "after": {
+    "allocatedCredits": 46.07,
+    "approvedLimitCredits": 75,
+    "remainingAllocationCredits": 28.93,
+    "ownerApprovedCapCredits": 75,
+    "normalReservationCredits": 7,
+    "verificationReservationCredits": 5,
+    "limitChanged": true,
+    "approvalDate": "2026-12-01"
+  },
+  "modelCalls": 0,
+  "purchases": 0
+}

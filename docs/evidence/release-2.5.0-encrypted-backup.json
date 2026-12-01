@@ -1,0 +1,23 @@
+{
+  "verified": true,
+  "mode": "isolated in-memory SQLite restore; no hosted writes",
+  "sourceCommit": "b9f39d47d8d550789c11db485a4a5d69a60d16a8",
+  "backupCreatedAt": "2026-12-01T15:37:27.100Z",
+  "checksum": "a48439f0e0a9c3af0d03db793b93ccf2d48b2aec8bfc8b51311b924ca146a9de",
+  "rows": {
+    "budget": 1,
+    "executions": 54,
+    "audit_events": 190,
+    "leads": 3,
+    "integration_cache": 2
+  },
+  "budget": {
+    "used_centi": 6202,
+    "limit_centi": 7500
+  },
+  "authenticatedEncryption": true,
+  "plaintextFileWritten": false,
+  "storedArtifactVerified": true,
+  "offsiteCopyCreated": false,
+  "scheduledDeletionActivated": false
+}

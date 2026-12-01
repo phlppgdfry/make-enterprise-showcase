@@ -10,7 +10,7 @@ A traceable automation showcase by Philippe Godfroy: ask an actual Make knowledg
 
 Version 2.5 adds private credit readiness in the operator interface and an explicitly authorized 75-credit total cap. The protected approval operation preserves lifetime spending and audits the one-time increase. The source refresh and production acceptance are recorded separately after live verification; no purchase or automatic cleanup is introduced.
 
-Patch 2.4.2 adds authenticated AES-256-GCM backup files with isolated recovery verification ([secure backup CLI](docs/SECURE-BACKUP.md)). A separate operator-only fixed release probe reserves five credits and limits output to 1,200 tokens and one model iteration; normal arbitrary questions still reserve seven. The existing lifetime allowance remains 50. `npm run smoke:agent` and `npm run audit:make` default to plans; explicit `--live` is required for their documented network behavior. The scenario audit is read-only and never executes a scenario.
+Patch 2.4.2 adds authenticated AES-256-GCM backup files with isolated recovery verification ([secure backup CLI](docs/SECURE-BACKUP.md)). A separate operator-only fixed release probe reserves five credits and limits output to 1,200 tokens and one model iteration; normal arbitrary questions still reserve seven. The owner-approved lifetime allowance is now 75; the reviewed approval preserves previous spend. `npm run smoke:agent` and `npm run audit:make` default to plans; explicit `--live` is required for their documented network behavior. The scenario audit is read-only and never executes a scenario.
 
 Version 2.4 adds a server-side HubSpot adapter and a confirmation-gated test-contact workspace. It validates destination readback, handles duplicates without overwriting, retains ambiguous writes for review and rejects customer/unowned records. See [HubSpot setup and verification](docs/HUBSPOT-INTEGRATION.md). Desktop/mobile browser acceptance is now a separate GitHub Actions gate; provider fixtures are distinguished from live integration proof.
 
@@ -29,11 +29,11 @@ Operators can download a private, consistent database snapshot and validate it w
 | Repository knowledge | Browser → authenticated backend → existing Make Repo Kennisagent → validated citations | Seven archive documents at `885c72b6a247ef9f9aabe7bc540339888397f403`, plus a separate current-release source at `21dad08c5aaed036a2057e6f993911d3b051d776`; both use immutable citations |
 | Company research | Actual HTTPS homepage metadata, robots checks, source excerpts and observation time | Approved domains only; no invented contacts, emails, fit scores or independently verified firmographics |
 | Execution ledger | D1 persistence, request IDs, audit events, idempotency and uncertain-state handling | Single operator; seven-day retrieval period; physical retention purge is operator-triggered |
-| Credit control | Server-side allocation, provider usage receipts and atomic reconciliation | Existing approved 50-credit allowance; no purchases or automatic model retries |
+| Credit control | Server-side allocation, provider usage receipts and atomic reconciliation | Explicitly approved 75-credit total; preserved spend, no purchases or automatic model retries |
 | Integration inspection | Read-only inspection of the real agent and existing scenarios | Detailed inventory and execution history require operator access |
 | CRM | HubSpot create/find/read/update adapter with confirmed writes and destination readback | Operator-only, application-marked test contacts; no customer writes, messages, enrollment or deletions |
 
-Eight current-version Make acceptance cases passed after the controlled refresh; earlier failures are retained in [current acceptance](docs/PRODUCTION-ACCEPTANCE.md). Lifetime reported verification usage is **46.07/50 credits**, including unsuccessful attempts. A fresh bounded inference with the scoped runtime key passed for 1.91 credits. The remaining 3.93 is below both the five-credit fixed-probe and seven-credit normal allocation, so further new AI requests are blocked pending a new explicit allowance decision; stored answers replay without inference. The latest local suite has **132 passing Node tests and ten desktop/mobile browser checks**, plus the legacy local pattern experiments. Browser provider fixtures do not establish live HubSpot operation, a security certification or an enterprise SLA. [Current readiness](docs/PRODUCTION-READINESS.md) links dated acceptance receipts and remaining prerequisites.
+Release **2.5.0** has **133 passing Node tests and 12 desktop/mobile browser checks**. Eight fresh current-runtime Make acceptance cases, a real HubSpot test-contact create/find/update/readback, fresh website research and public desktop/mobile acceptance passed. Lifetime verification use is **62.02/75 credits**, leaving **12.98**, including failed attempts. The approved quota increase preserved existing spend; no credits were purchased. A private encrypted Drive backup and received GitHub incident-test email are verified. [Current acceptance](docs/PRODUCTION-ACCEPTANCE.md) contains receipts, exact runtime identity and the remaining hosted-recovery, scenario and key-custody prerequisites.
 
 ## Architecture
 
@@ -82,7 +82,7 @@ For the original synthetic lab, run `npm start` and open `http://127.0.0.1:4173`
 | `HUBSPOT_PORTAL_ID` | Selected account, stored in runtime configuration |
 | `CRM_MODE` | Must be `test-only`; customer operations are not enabled |
 
-The owner approved secure runtime storage, the contact-only HubSpot key and at most 50 existing Make credits. No credentials are in source control. The operator key remains in ignored, owner-readable `exports/production-operator-key.txt`. HubSpot credentials are not provided to local preview or CI.
+The owner approved secure runtime storage, the contact-only HubSpot key and at most 75 existing Make credits total. No credentials are in source control. The operator key remains in ignored, owner-readable `exports/production-operator-key.txt`. HubSpot credentials are not provided to local preview or CI.
 
 ## Verification and deployment
 
