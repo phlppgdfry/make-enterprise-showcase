@@ -46,8 +46,8 @@
   "currentRelease": {
     "id": "current-release",
     "path": "docs/CURRENT-CAPABILITIES.md",
-    "description": "Current operational website, HubSpot verification and remaining boundaries",
-    "sourceCommit": "2cfe2004758776791d70b3b251e35c737a51c8c4"
+    "description": "Versioned operational agent, HubSpot, audit delivery, hosted recovery and remaining boundaries",
+    "sourceCommit": "5a19c13ef21ee5891bbb26ffb87a2bdcfabc8f1f"
   },
   "archiveContextIds": [
     "a883eccb-844b-48af-8307-50e7b59a15ad",
