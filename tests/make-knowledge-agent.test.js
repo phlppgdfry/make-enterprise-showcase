@@ -120,7 +120,8 @@ test('current release facts are version-pinned inline while the seven uploaded a
  const resolved=decodeAnswer(excerptNative,runtime);
  assert.equal(validateAnswer(resolved,runtime,{question:'Wat is de huidige bron?'}).citations[0].quote,current.text.split(/\n\s*\n/)[0].trim());
  assert.throws(()=>validateAnswer(decodeAnswer({...excerptNative,quote:'excerpt:9999'},runtime),runtime),/Unverified/);
- assert.throws(()=>validateAnswer(decodeAnswer({...excerptNative,source:'readme'},runtime),runtime),/Unverified/);
+ assert.throws(()=>validateAnswer(decodeAnswer({...excerptNative,source:'readme'},runtime),runtime,{question:'Wat is de actuele verificatie?'}),/current release source/);
+ assert.equal(validateAnswer(decodeAnswer({...excerptNative,source:'readme'},runtime),runtime).citations[0].quote,knowledge.sources.find(s=>s.id==='readme').text.split(/\n\s*\n/)[0].trim());
 
  assert.ok(!knowledge.systemPrompt.includes(JSON.stringify(knowledge.extracts[4])));
  a.citations[0].quote='HubSpot supports unrestricted customer operations.';

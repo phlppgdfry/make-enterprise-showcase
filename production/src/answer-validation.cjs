@@ -76,7 +76,7 @@ function validateAnswer(answer, knowledge, { question = "" } = {}) {
   return answer;
 }
 function sourceExcerpts(source) {
-  if (!source?.inline || typeof source.text !== "string") return [];
+  if (!source || typeof source.text !== "string") return [];
   return source.text
     .split(/\n\s*\n/)
     .map((s) => s.trim())
@@ -96,10 +96,9 @@ function decodeAnswer(raw, knowledge) {
   const source = knowledge?.sources.find(
     (s) => s.id === raw.source || s.url === raw.source,
   );
-  const excerpt =
-    source?.inline && source.ref === knowledge?.currentRef
-      ? sourceExcerpts(source).find((e) => e.id === raw.quote)
-      : null;
+  const excerpt = source
+    ? sourceExcerpts(source).find((e) => e.id === raw.quote)
+    : null;
   return {
     status: raw.status,
     answer: raw.answer,
