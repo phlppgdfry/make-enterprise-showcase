@@ -1087,7 +1087,7 @@ test("backup access requires the operator role, including when a maintenance cre
 test("owner-reviewed credit authorization preserves lifetime use, is idempotent and keeps private readiness protected", async () => {
   const s = await setup();
   s.env.DB.raw.exec(
-    "INSERT INTO budget (id,used_centi,limit_centi) VALUES (1,4607,5000)",
+    "INSERT INTO budget (id,used_centi,limit_centi) VALUES (1,6302,7500)",
   );
   assert.equal(
     (await s.call("/api/budget", undefined, { headers: { Authorization: "" } }))
@@ -1098,35 +1098,35 @@ test("owner-reviewed credit authorization preserves lifetime use, is idempotent 
     (
       await s.call(
         "/api/budget/authorize",
-        { approvedLimitCredits: 750 },
+        { approvedLimitCredits: 1000 },
         { headers: { Authorization: "" } },
       )
     ).status,
     401,
   );
   for (const body of [
-    { approvedLimitCredits: 750 },
-    { approvedLimitCredits: 50 },
-    { approvedLimitCredits: 75, reset: true },
+    { approvedLimitCredits: 1000 },
+    { approvedLimitCredits: 75 },
+    { approvedLimitCredits: 100, reset: true },
   ])
     assert.equal((await s.call("/api/budget/authorize", body)).status, 400);
   const before = await s.call("/api/budget");
-  assert.equal(before.data.remainingAllocationCredits, 3.93);
+  assert.equal(before.data.remainingAllocationCredits, 11.98);
   const first = await s.call("/api/budget/authorize", {
-    approvedLimitCredits: 75,
+    approvedLimitCredits: 100,
   });
   assert.equal(first.data.limitChanged, true);
-  assert.equal(first.data.allocatedCredits, 46.07);
-  assert.equal(first.data.approvedLimitCredits, 75);
-  assert.equal(first.data.remainingAllocationCredits, 28.93);
+  assert.equal(first.data.allocatedCredits, 63.02);
+  assert.equal(first.data.approvedLimitCredits, 100);
+  assert.equal(first.data.remainingAllocationCredits, 36.98);
   const second = await s.call("/api/budget/authorize", {
-    approvedLimitCredits: 75,
+    approvedLimitCredits: 100,
   });
   assert.equal(second.data.limitChanged, false);
   assert.equal(
     s.env.DB.raw
       .prepare(
-        "SELECT COUNT(*) n FROM audit_events WHERE action='credit-limit-authorized-75'",
+        "SELECT COUNT(*) n FROM audit_events WHERE action='credit-limit-authorized-100'",
       )
       .get().n,
     1,
@@ -1136,26 +1136,26 @@ test("owner-reviewed credit authorization preserves lifetime use, is idempotent 
     (
       await s.call(
         "/api/budget/authorize",
-        { approvedLimitCredits: 75 },
+        { approvedLimitCredits: 100 },
         { headers: { Authorization: "Bearer maintenance-test" } },
       )
     ).status,
     401,
   );
-  s.env.DB.raw.exec("UPDATE budget SET limit_centi=10000 WHERE id=1");
+  s.env.DB.raw.exec("UPDATE budget SET limit_centi=9000 WHERE id=1");
   assert.equal(
-    (await s.call("/api/budget/authorize", { approvedLimitCredits: 75 }))
+    (await s.call("/api/budget/authorize", { approvedLimitCredits: 100 }))
       .status,
     409,
   );
   assert.equal(
     s.env.DB.raw.prepare("SELECT used_centi,limit_centi FROM budget").get()
       .used_centi,
-    4607,
+    6302,
   );
   assert.equal(
     s.env.DB.raw.prepare("SELECT limit_centi FROM budget").get().limit_centi,
-    10000,
+    9000,
   );
   assert.equal(s.calls(), 0);
 });
@@ -1236,8 +1236,8 @@ test("scenario audit preserves expired receipts and public credit policy reflect
   assert.equal((await s.call("/api/scenarios/audit", input)).status, 410);
   assert.equal((await s.call("/api/scenarios/audit")).data.events.length, 0);
   const status = await s.call("/api/status");
-  assert.equal(status.data.creditPolicy.maximumAllocatedCredits, 75);
-  assert.equal(status.data.creditPolicy.maximumUnreconciledCalls, 10);
+  assert.equal(status.data.creditPolicy.maximumAllocatedCredits, 100);
+  assert.equal(status.data.creditPolicy.maximumUnreconciledCalls, 14);
   assert.ok(!JSON.stringify(status.data).includes("allocatedCredits"));
 });
 

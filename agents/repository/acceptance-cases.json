@@ -8,7 +8,7 @@
     "id": "test-evidence",
     "question": "Hoeveel regressietests zijn volgens de huidige verificatie uitgevoerd, en bewijzen die dat de Make-cloudkoppeling werkt?",
     "expected": "answered",
-    "expectedNodeTests": 133
+    "expectedNodeTests": 142
   },
   {
     "id": "missing-private-data",
