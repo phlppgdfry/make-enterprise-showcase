@@ -18,3 +18,5 @@ production/.wrangler/
 *.sealed-backup.json
 *.backup.key
 backup.key
+
+recovery/dist/

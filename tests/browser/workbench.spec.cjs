@@ -255,3 +255,36 @@ test("private credits pause unaffordable questions and a late response cannot re
     await page.evaluate(() => localStorage.length + sessionStorage.length),
   ).toBe(0);
 });
+
+test("scenario audit stays private, renders provider text safely and clears on lock", async ({
+  page,
+}) => {
+  let reads = 0;
+  await page.route("**/api/scenarios/audit", (r) => {
+    reads++;
+    return r.fulfill({
+      json: {
+        events: [
+          {
+            actor: "make:8199353",
+            action: "scenario:backpressure",
+            outcome: "<img src=x onerror=alert(1)>",
+            created_at: Date.now(),
+          },
+        ],
+        externalMessagesSent: 0,
+      },
+    });
+  });
+  await start(page);
+  await page.locator("#scenario-audit").click();
+  expect(reads).toBe(0);
+  await unlock(page);
+  await page.locator("#scenario-audit").click();
+  await expect(page.locator("#scenario-audit-result")).toContainText(
+    "make:8199353",
+  );
+  expect(await page.locator("#scenario-audit-result img").count()).toBe(0);
+  await page.getByRole("button", { name: "Lock", exact: true }).click();
+  await expect(page.locator("#scenario-audit-result")).toBeEmpty();
+});

@@ -1159,3 +1159,132 @@ test("owner-reviewed credit authorization preserves lifetime use, is idempotent 
   );
   assert.equal(s.calls(), 0);
 });
+
+test("scenario audit key is write-only and cannot access AI, CRM, backups or audit history", async () => {
+  const s = await setup();
+  s.env.SCENARIO_AUDIT_KEY = "limited-audit-key";
+  const headers = { Authorization: "Bearer limited-audit-key" };
+  const input = {
+    scenarioId: 8199353,
+    eventId: "showcase-audit-security-test",
+    eventType: "backpressure",
+    outcome: "review_required",
+  };
+  const first = await s.call("/api/scenarios/audit", input, { headers });
+  assert.equal(first.status, 201);
+  assert.equal(first.data.externalMessagesSent, 0);
+  assert.equal(first.data.replayed, false);
+  assert.equal(
+    (await s.call("/api/scenarios/audit", input, { headers })).data.replayed,
+    true,
+  );
+  assert.equal(
+    (
+      await s.call(
+        "/api/scenarios/audit",
+        { ...input, outcome: "failed" },
+        { headers },
+      )
+    ).status,
+    409,
+  );
+  assert.equal(
+    (
+      await s.call(
+        "/api/scenarios/audit",
+        { ...input, message: "private arbitrary data" },
+        { headers },
+      )
+    ).status,
+    400,
+  );
+  assert.equal(
+    (
+      await s.call(
+        "/api/scenarios/audit",
+        { ...input, scenarioId: 1 },
+        { headers },
+      )
+    ).status,
+    400,
+  );
+  for (const [route, body] of [
+    ["/api/scenarios/audit", undefined],
+    ["/api/backup", undefined],
+    ["/api/agent/ask", { question: "test" }],
+    ["/api/crm/contacts", approvedCRM],
+    ["/api/maintenance/retention", {}],
+  ])
+    assert.equal((await s.call(route, body, { headers })).status, 401);
+  const read = await s.call("/api/scenarios/audit");
+  assert.equal(read.data.events.length, 1);
+  assert.equal(read.data.events[0].actor, "make:8199353");
+  assert.equal(s.calls(), 0);
+});
+test("scenario audit preserves expired receipts and public credit policy reflects reviewed approval", async () => {
+  const s = await setup();
+  const input = {
+    scenarioId: 8199345,
+    eventId: "showcase-audit-expiry-test",
+    eventType: "review",
+    outcome: "succeeded",
+  };
+  await s.call("/api/scenarios/audit", input);
+  await s.env.DB.prepare(
+    "UPDATE audit_events SET expires_at=1 WHERE actor='make:8199345'",
+  ).run();
+  assert.equal((await s.call("/api/scenarios/audit", input)).status, 410);
+  assert.equal((await s.call("/api/scenarios/audit")).data.events.length, 0);
+  const status = await s.call("/api/status");
+  assert.equal(status.data.creditPolicy.maximumAllocatedCredits, 75);
+  assert.equal(status.data.creditPolicy.maximumUnreconciledCalls, 10);
+  assert.ok(!JSON.stringify(status.data).includes("allocatedCredits"));
+});
+
+test("external Make verification reservation preserves lifetime spend and never charges a replay twice", async () => {
+  const s = await setup();
+  await s.env.DB.prepare(
+    "INSERT INTO budget (id,used_centi,limit_centi) VALUES (1,6202,7500)",
+  ).run();
+  const body = { verificationId: "showcase-etl-one-bounded-run" };
+  const first = await s.call("/api/budget/scenario-reserve", body);
+  assert.equal(first.status, 200);
+  assert.equal(first.data.budget.used_centi, 6802);
+  assert.equal(first.data.reservedCredits, 6);
+  assert.equal(
+    (await s.call("/api/budget/scenario-reserve", body)).data.replayed,
+    true,
+  );
+  await s.call("/api/budget/reconcile", {});
+  assert.equal((await s.call("/api/budget")).data.allocatedCredits, 68.02);
+  s.env.SCENARIO_AUDIT_KEY = "audit-only";
+  assert.equal(
+    (
+      await s.call("/api/budget/scenario-reserve", body, {
+        headers: { Authorization: "Bearer audit-only" },
+      })
+    ).status,
+    401,
+  );
+  assert.equal(s.calls(), 0);
+});
+test("external Make reservation fails without allocation and never accepts custom credit amounts", async () => {
+  const s = await setup();
+  await s.env.DB.prepare(
+    "INSERT INTO budget (id,used_centi,limit_centi) VALUES (1,7000,7500)",
+  ).run();
+  const r = await s.call("/api/budget/scenario-reserve", {
+    verificationId: "showcase-insufficient",
+  });
+  assert.equal(r.status, 402);
+  assert.equal(
+    (
+      await s.call("/api/budget/scenario-reserve", {
+        verificationId: "showcase-insufficient",
+        credits: 0,
+      })
+    ).status,
+    400,
+  );
+  assert.equal((await s.call("/api/budget")).data.allocatedCredits, 70);
+});

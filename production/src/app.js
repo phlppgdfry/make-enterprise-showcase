@@ -1,3 +1,7 @@
+import {
+  registerScenarioAudit,
+  reserveScenarioVerification,
+} from "./scenario-audit.js";
 import verificationPolicy from "./verification-policy.cjs";
 import {
   VERIFICATION_RESERVATION,
@@ -721,8 +725,10 @@ export function createApp({
               method: "Operator access key",
             },
             creditPolicy: {
-              maximumAllocatedCredits: 50,
-              maximumUnreconciledCalls: 7,
+              maximumAllocatedCredits: verificationPolicy.approvedLimitCredits,
+              maximumUnreconciledCalls: Math.floor(
+                verificationPolicy.approvedLimitCredits / 7,
+              ),
               allocationPerCallCredits: 7,
               automaticRetries: false,
             },
@@ -751,9 +757,36 @@ export function createApp({
             token &&
             (await secureEqual(token, env.MAINTENANCE_API_KEY))
           );
-          if (!operator && !maintenance)
+          const scenarioAudit = !!(
+            req.method === "POST" &&
+            path === "/api/scenarios/audit" &&
+            env.SCENARIO_AUDIT_KEY &&
+            token &&
+            (await secureEqual(token, env.SCENARIO_AUDIT_KEY))
+          );
+          if (!operator && !maintenance && !scenarioAudit)
             fail(401, "unauthorized", "An operator access key is required.");
-          if (req.method === "GET" && path === "/api/workflows")
+          if (req.method === "POST" && path === "/api/budget/scenario-reserve")
+            response = json(
+              await reserveScenarioVerification(
+                env.DB,
+                await bodyOf(req),
+                requestId,
+              ),
+            );
+          else if (req.method === "POST" && path === "/api/scenarios/audit")
+            response = json(
+              await registerScenarioAudit(env.DB, await bodyOf(req)),
+              201,
+            );
+          else if (req.method === "GET" && path === "/api/scenarios/audit") {
+            const rows = await env.DB.prepare(
+              "SELECT id,actor,action,outcome,created_at FROM audit_events WHERE actor LIKE 'make:%' AND expires_at>? ORDER BY created_at DESC LIMIT 50",
+            )
+              .bind(now)
+              .all();
+            response = json({ events: rows.results, externalMessagesSent: 0 });
+          } else if (req.method === "GET" && path === "/api/workflows")
             response = json({
               workflows: [
                 {

@@ -450,7 +450,7 @@ function lockView() {
   $("access-key").value = "";
   $("access-form").removeAttribute("aria-busy");
   for (const button of document.querySelectorAll(
-    "#access-form button,#ask-button,#credit-refresh,#research-button,#verify,#reconcile,#backup,#crm-form button",
+    "#access-form button,#ask-button,#credit-refresh,#research-button,#verify,#reconcile,#backup,#scenario-audit,#crm-form button",
   ))
     button.disabled = false;
   for (const id of [
@@ -459,6 +459,7 @@ function lockView() {
     "verify-result",
     "budget-result",
     "backup-result",
+    "scenario-audit-result",
     "crm-result",
   ]) {
     $(id).replaceChildren();
@@ -672,5 +673,47 @@ $("backup").addEventListener("click", async () => {
     if (current === session) message($("backup-result"), e.message, true);
   } finally {
     if (current === session) $("backup").disabled = false;
+  }
+});
+
+$("scenario-audit").addEventListener("click", async () => {
+  const target = $("scenario-audit-result"),
+    button = $("scenario-audit");
+  if (!key) {
+    message(
+      target,
+      "Unlock operator access to read scenario audit events.",
+      true,
+    );
+    return;
+  }
+  const current = session;
+  button.disabled = true;
+  target.setAttribute("aria-busy", "true");
+  try {
+    const data = await api("/api/scenarios/audit");
+    if (current !== session) return;
+    target.replaceChildren();
+    if (!data.events.length)
+      message(
+        target,
+        "No recent Make audit events. A configured connection and real scenario execution are required.",
+      );
+    else {
+      const list = document.createElement("ul");
+      for (const event of data.events) {
+        const item = document.createElement("li");
+        item.textContent = `${event.actor} · ${event.action} · ${event.outcome} · ${new Date(event.created_at).toLocaleString()}`;
+        list.append(item);
+      }
+      target.append(list);
+    }
+  } catch (e) {
+    if (current === session) message(target, e.message, true);
+  } finally {
+    if (current === session) {
+      button.disabled = false;
+      target.removeAttribute("aria-busy");
+    }
   }
 });
