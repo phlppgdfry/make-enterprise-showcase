@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, '..');
 const definition = require('../agents/repository/sources.json');
 const parser = require('../agents/repository/output.make.json');
 const stateFile = path.join(root, 'exports/repository-agent-state.json');
+const {agentRequestConfig} = require('../production/src/agent-request.cjs');
 function buildKnowledge(ref = definition.sourceCommit || execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim()) {
   if (!/^[a-f0-9]{40}$/.test(ref)) throw new Error('Use a full source commit SHA');
   const sources = definition.sources.map(source => {
@@ -137,7 +138,7 @@ async function provision(api, knowledge, options = {}) {
 async function ask(api, agentId, question, knowledge, options = {}) {
   if (typeof question !== 'string' || !question.trim() || question.length > 2000) throw new Error('Question must contain 1–2000 characters');
   const result = await api('POST', '/ai-agents/v1/agents/' + agentId + '/run?teamId=' + definition.teamId, {
-    messages: [{role: 'user', content: question}], threadId: crypto.randomUUID(), config: {}
+    messages: [{role: 'user', content: question}], threadId: crypto.randomUUID(), config: agentRequestConfig(question, knowledge)
   });
   if (options.recordRun !== false) {
     fs.mkdirSync(path.join(root, 'exports'), {recursive: true});

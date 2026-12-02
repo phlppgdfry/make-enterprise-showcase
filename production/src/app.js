@@ -18,6 +18,7 @@ import {
 } from "./crm.js";
 import { PublicError, research, companyURL } from "./research.js";
 import validation from "./answer-validation.cjs";
+import agentRequests from "./agent-request.cjs";
 const AGENT = "0a8be23e-73f4-4856-9b7b-f2932f82e84a",
   TEAM = 3365938;
 const TTL = 7 * 86400000;
@@ -340,7 +341,9 @@ export function createApp({
         ["repository-agent", "repository-agent-verification"].includes(workflow)
       ) {
         const verifying = workflow === "repository-agent-verification";
-        const runConfig = verifying ? verificationConfig(knowledge) : {};
+        const runConfig = verifying
+          ? verificationConfig(knowledge)
+          : agentRequests.agentRequestConfig(input.question, knowledge);
         const allocationCenti = verifying ? VERIFICATION_RESERVATION : 700;
         await inspectAgent(env);
         await db
