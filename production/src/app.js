@@ -1,6 +1,7 @@
 import {
   registerScenarioAudit,
   reserveScenarioVerification,
+  settleScenarioVerification,
 } from "./scenario-audit.js";
 import verificationPolicy from "./verification-policy.cjs";
 import {
@@ -769,6 +770,17 @@ export function createApp({
           if (req.method === "POST" && path === "/api/budget/scenario-reserve")
             response = json(
               await reserveScenarioVerification(
+                env.DB,
+                await bodyOf(req),
+                requestId,
+              ),
+            );
+          else if (
+            req.method === "POST" &&
+            path === "/api/budget/scenario-settle"
+          )
+            response = json(
+              await settleScenarioVerification(
                 env.DB,
                 await bodyOf(req),
                 requestId,

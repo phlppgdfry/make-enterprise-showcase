@@ -139,3 +139,81 @@ export async function reserveScenarioVerification(
       .first(),
   };
 }
+
+export async function settleScenarioVerification(
+  db,
+  input,
+  requestId,
+  now = Date.now(),
+) {
+  if (
+    !input ||
+    Object.keys(input).some(
+      (k) =>
+        !["verificationId", "executionId", "reportedCenticredits"].includes(k),
+    ) ||
+    typeof input.verificationId !== "string" ||
+    !/^showcase-[A-Za-z0-9_-]{1,80}$/.test(input.verificationId) ||
+    typeof input.executionId !== "string" ||
+    !/^[A-Za-z0-9_-]{16,80}$/.test(input.executionId) ||
+    !Number.isInteger(input.reportedCenticredits) ||
+    input.reportedCenticredits < 0 ||
+    input.reportedCenticredits > 600
+  )
+    invalid(
+      400,
+      "invalid_scenario_receipt",
+      "Provide a reviewed Make execution receipt within the six-credit reservation.",
+    );
+  const allocation = "make-verification-" + (await hash(input.verificationId)),
+    id = allocation + "-settlement",
+    outcome = "reported:" + input.reportedCenticredits;
+  const reserved = await db
+    .prepare(
+      "SELECT id FROM audit_events WHERE id=? AND action='make-verification-allocation'",
+    )
+    .bind(allocation)
+    .first();
+  if (!reserved)
+    invalid(
+      404,
+      "verification_not_reserved",
+      "Reserve this verification before reporting usage.",
+    );
+  // This is an operator attestation, not provider validation. The release CLI
+  // must inspect the real Make log first and retain its sanitized receipt.
+  await db.batch([
+    db
+      .prepare(
+        "INSERT INTO audit_events (id,request_id,actor,action,outcome,execution_id,created_at,expires_at) VALUES (?,?,'operator','make-verification-settlement',?,?,?,?) ON CONFLICT(id) DO NOTHING",
+      )
+      .bind(id, requestId, outcome, input.executionId, now, now + 7 * 86400000),
+    db
+      .prepare(
+        "UPDATE budget SET used_centi=used_centi-? WHERE id=1 AND EXISTS (SELECT 1 FROM audit_events WHERE id=? AND request_id=?)",
+      )
+      .bind(600 - input.reportedCenticredits, id, requestId),
+  ]);
+  const receipt = await db
+    .prepare(
+      "SELECT request_id,outcome,execution_id FROM audit_events WHERE id=?",
+    )
+    .bind(id)
+    .first();
+  if (receipt.outcome !== outcome || receipt.execution_id !== input.executionId)
+    invalid(
+      409,
+      "idempotency_conflict",
+      "A different receipt has already settled this allocation.",
+    );
+  return {
+    verificationId: input.verificationId,
+    executionId: input.executionId,
+    reportedCenticredits: input.reportedCenticredits,
+    replayed: receipt.request_id !== requestId,
+    source: "operator-reviewed external Make receipt",
+    budget: await db
+      .prepare("SELECT used_centi,limit_centi FROM budget WHERE id=1")
+      .first(),
+  };
+}

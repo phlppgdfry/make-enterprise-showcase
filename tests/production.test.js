@@ -1257,6 +1257,41 @@ test("external Make verification reservation preserves lifetime spend and never 
   );
   await s.call("/api/budget/reconcile", {});
   assert.equal((await s.call("/api/budget")).data.allocatedCredits, 68.02);
+  const externalReceipt = {
+    ...body,
+    executionId: "make-execution-receipt-001",
+    reportedCenticredits: 100,
+  };
+  assert.equal(
+    (await s.call("/api/budget/scenario-settle", externalReceipt)).data.budget
+      .used_centi,
+    6302,
+  );
+  assert.equal(
+    (await s.call("/api/budget/scenario-settle", externalReceipt)).data
+      .replayed,
+    true,
+  );
+  assert.equal(
+    (
+      await s.call("/api/budget/scenario-settle", {
+        ...externalReceipt,
+        reportedCenticredits: 0,
+      })
+    ).status,
+    409,
+  );
+  assert.equal((await s.call("/api/budget")).data.allocatedCredits, 63.02);
+  assert.equal(
+    (
+      await s.call("/api/budget/scenario-settle", {
+        ...externalReceipt,
+        reportedCenticredits: 601,
+      })
+    ).status,
+    400,
+  );
+
   s.env.SCENARIO_AUDIT_KEY = "audit-only";
   assert.equal(
     (
