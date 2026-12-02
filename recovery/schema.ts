@@ -7,3 +7,7 @@ export const receipt = sqliteTable("recovery_receipt", {
   backupCreatedAt: text("backup_created_at").notNull(),
   restoredAt: text("restored_at").notNull(),
 });
+export const importChecks = sqliteTable("recovery_import_checks", {
+  id: text("id").primaryKey(),
+  payload: text("payload").notNull(),
+});

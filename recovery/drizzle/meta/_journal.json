@@ -8,6 +8,13 @@
       "when": 1796141690619,
       "tag": "0000_lucky_silhouette",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796207461467,
+      "tag": "0001_ambiguous_virginia_dare",
+      "breakpoints": true
     }
   ]
 }

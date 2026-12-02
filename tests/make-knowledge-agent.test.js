@@ -116,6 +116,12 @@ test('current release facts are version-pinned inline while the seven uploaded a
  assert.equal(validateAnswer(idAnswer,runtime,{question:'Welke HubSpot-beperking geldt nu?'}).citations[0].source,current.url);
  const unknown=require('../production/src/answer-validation.cjs').decodeAnswer({status:a.status,answer:a.answer,source:'unlisted-source',quote:a.citations[0].quote},runtime);
  assert.throws(()=>validateAnswer(unknown,runtime),/Unverified/);
+ const excerptNative={status:a.status,answer:a.answer,source:current.id,quote:'excerpt:1'};
+ const resolved=decodeAnswer(excerptNative,runtime);
+ assert.equal(validateAnswer(resolved,runtime,{question:'Wat is de huidige bron?'}).citations[0].quote,current.text.split(/\n\s*\n/)[0].trim());
+ assert.throws(()=>validateAnswer(decodeAnswer({...excerptNative,quote:'excerpt:9999'},runtime),runtime),/Unverified/);
+ assert.throws(()=>validateAnswer(decodeAnswer({...excerptNative,source:'readme'},runtime),runtime),/Unverified/);
+
  assert.ok(!knowledge.systemPrompt.includes(JSON.stringify(knowledge.extracts[4])));
  a.citations[0].quote='HubSpot supports unrestricted customer operations.';
  assert.throws(()=>validateAnswer(a,knowledge),/Unverified/);

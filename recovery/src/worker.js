@@ -21,6 +21,71 @@ const digest = async (value) =>
   new Uint8Array(
     await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)),
   );
+function importRows(db, table, names, rows) {
+  if (![table, ...names].every((s) => /^[a-z_]+$/.test(s)))
+    reject(400, "schema_mismatch");
+  const statements = [];
+  let chunk = [],
+    size = 2;
+  const flush = () => {
+    if (!chunk.length) return;
+    statements.push(
+      db
+        .prepare(
+          `INSERT INTO ${table} (${names.map((c) => '"' + c + '"').join(",")}) SELECT ${names.map((c) => `json_extract(value, '$.${c}')`).join(",")} FROM json_each(?) ORDER BY CAST(key AS INTEGER)`,
+        )
+        .bind("[" + chunk.join(",") + "]"),
+    );
+    chunk = [];
+    size = 2;
+  };
+  for (const row of rows) {
+    const serialized = JSON.stringify(row),
+      bytes = new TextEncoder().encode(serialized).length;
+    if (bytes > 1536 * 1024) reject(413, "restore_row_limit");
+    if (chunk.length && size + bytes + 1 > 512 * 1024) flush();
+    chunk.push(serialized);
+    size += bytes + 1;
+  }
+  flush();
+  return statements;
+}
+async function checkBulkImport(db) {
+  const rows = Array.from({ length: 1000 }, (_, i) => ({
+    id: "check-" + i,
+    payload: "synthetic recovery SQL probe " + i + " " + "x".repeat(600),
+  }));
+  const count = await db
+    .prepare("SELECT COUNT(*) AS count FROM recovery_import_checks")
+    .first();
+  const queries = importRows(
+    db,
+    "recovery_import_checks",
+    ["id", "payload"],
+    rows,
+  );
+  if (count.count === 0) await db.batch(queries);
+  const actual = (
+    await db
+      .prepare("SELECT id,payload FROM recovery_import_checks ORDER BY rowid")
+      .all()
+  ).results;
+  const expected = await digest(JSON.stringify(rows)),
+    observed = await digest(JSON.stringify(actual));
+  if (
+    actual.length !== rows.length ||
+    expected.some((x, i) => x !== observed[i])
+  )
+    reject(500, "bulk_import_check_failed");
+  return {
+    verified: true,
+    syntheticRows: actual.length,
+    importStatements: queries.length,
+    replayed: count.count !== 0,
+    productionWrites: 0,
+    restoredSnapshotChanged: false,
+  };
+}
 async function equal(a, b) {
   const x = await digest(a),
     y = await digest(b);
@@ -105,6 +170,17 @@ export function createRecovery({ origin, commit = "development" } = {}) {
           sourceCommit: commit,
           ...(await summary(db)),
         });
+      if (req.method === "POST" && url.pathname === "/api/import-check") {
+        const body = await readBody(req);
+        if (
+          !body ||
+          typeof body !== "object" ||
+          Array.isArray(body) ||
+          Object.keys(body).length
+        )
+          reject(400, "empty_body_required");
+        return response({ requestId, ...(await checkBulkImport(db)) });
+      }
       if (req.method !== "POST" || url.pathname !== "/api/restore")
         reject(404, "not_found");
       const backup = await readBody(req);
@@ -143,17 +219,7 @@ export function createRecovery({ origin, commit = "development" } = {}) {
             names.some((c) => !Object.hasOwn(row, c))
           )
             reject(400, "schema_mismatch");
-        const chunkSize = Math.floor(90 / names.length);
-        for (let i = 0; i < rows.length; i += chunkSize) {
-          const chunk = rows.slice(i, i + chunkSize);
-          queries.push(
-            db
-              .prepare(
-                `INSERT INTO ${table} (${names.map((c) => '"' + c + '"').join(",")}) VALUES ${chunk.map(() => `(${names.map(() => "?").join(",")})`).join(",")}`,
-              )
-              .bind(...chunk.flatMap((row) => names.map((c) => row[c]))),
-          );
-        }
+        queries.push(...importRows(db, table, names, rows));
       }
       if (queries.length > 30) reject(413, "restore_query_limit");
       // The primary-key lock and every row insert share one atomic D1 batch.

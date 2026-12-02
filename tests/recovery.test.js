@@ -6,9 +6,11 @@ const origin =
   "https://make-enterprise-recovery-phlppgdfry.kippieg.chatgpt.site";
 async function setup() {
   const sql = new DatabaseSync(":memory:");
-  sql.exec(
-    fs.readFileSync("recovery/drizzle/0000_lucky_silhouette.sql", "utf8"),
-  );
+  for (const file of fs
+    .readdirSync("recovery/drizzle")
+    .filter((f) => f.endsWith(".sql"))
+    .sort())
+    sql.exec(fs.readFileSync("recovery/drizzle/" + file, "utf8"));
   const wrap = (query, values = []) => ({
     bind(...v) {
       return wrap(query, v);
@@ -109,9 +111,21 @@ test("isolated recovery rejects missing auth, wrong origin, wrong host and missi
 test("isolated recovery restores exact data and credits, replays without writes and refuses a different snapshot", async () => {
   const s = await setup();
   try {
+    s.backup.tables.audit_events = Array.from({ length: 1000 }, (_, i) => ({
+      id: "synthetic-" + i,
+      request_id: "request-" + i,
+      actor: "synthetic-check",
+      action: "test",
+      outcome: "passed",
+      execution_id: null,
+      created_at: 0,
+      expires_at: 1,
+    }));
+    await s.seal(s.backup);
     const r = await s.call(s.backup);
     assert.equal(r.status, 201);
     assert.equal(r.data.checksumMatch, true);
+    assert.equal(r.data.rows.audit_events, 1000);
     assert.equal(r.data.observedChecksum, s.backup.sha256);
     assert.equal(r.data.budget.used_centi, 6202);
     assert.equal(r.data.budget.limit_centi, 7500);
@@ -171,7 +185,29 @@ test("oversized streams fail before writes and status does not return restored p
       (await s.call({ padding: "x".repeat(6 * 1024 * 1024) })).status,
       413,
     );
+    const tooBig = structuredClone(s.backup);
+    tooBig.tables.budget[0].id = "x".repeat(1600 * 1024);
+    await s.seal(tooBig);
+    assert.equal((await s.call(tooBig)).status, 413);
     assert.equal((await s.call(s.backup)).status, 201);
+    const check = await s.call({}, {}, origin + "/api/import-check");
+    assert.equal(check.data.verified, true);
+    assert.equal(check.data.syntheticRows, 1000);
+    assert.ok(check.data.importStatements <= 2);
+    assert.equal(
+      (await s.call({}, {}, origin + "/api/import-check")).data.replayed,
+      true,
+    );
+    assert.equal(
+      (
+        await s.call(
+          { sql: "DROP TABLE budget" },
+          {},
+          origin + "/api/import-check",
+        )
+      ).status,
+      400,
+    );
     const r = await s.call(undefined, {}, origin + "/api/recovery", "GET");
     assert.equal(r.status, 200);
     assert.equal(r.data.checksumMatch, true);

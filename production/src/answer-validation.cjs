@@ -44,8 +44,11 @@ function validateAnswer(answer, knowledge, { question = "" } = {}) {
       typeof citation.quote !== "string" ||
       citation.quote.trim().length < 12 ||
       !normalize(source.text).includes(normalize(citation.quote))
-    )
-      throw new Error("Unverified quote or source");
+    ) {
+      const error = new Error("Unverified quote or source");
+      error.reason = source ? "quote_mismatch" : "unknown_source";
+      throw error;
+    }
     const key = citation.source + "\0" + normalize(citation.quote);
     if (seen.has(key)) throw new Error("Duplicate citation");
     seen.add(key);
@@ -72,6 +75,14 @@ function validateAnswer(answer, knowledge, { question = "" } = {}) {
   }
   return answer;
 }
+function sourceExcerpts(source) {
+  if (!source?.inline || typeof source.text !== "string") return [];
+  return source.text
+    .split(/\n\s*\n/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((quote, i) => ({ id: `excerpt:${i + 1}`, quote }));
+}
 function decodeAnswer(raw, knowledge) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw))
     throw new Error("Invalid Make response object");
@@ -82,19 +93,24 @@ function decodeAnswer(raw, knowledge) {
   )
     throw new Error("Invalid native Make output fields");
   if (!!raw.source !== !!raw.quote) throw new Error("Incomplete citation pair");
+  const source = knowledge?.sources.find(
+    (s) => s.id === raw.source || s.url === raw.source,
+  );
+  const excerpt =
+    source?.inline && source.ref === knowledge?.currentRef
+      ? sourceExcerpts(source).find((e) => e.id === raw.quote)
+      : null;
   return {
     status: raw.status,
     answer: raw.answer,
     citations: raw.source
       ? [
           {
-            source:
-              knowledge?.sources.find((s) => s.id === raw.source)?.url ||
-              raw.source,
-            quote: raw.quote,
+            source: source?.url || raw.source,
+            quote: excerpt?.quote || raw.quote,
           },
         ]
       : [],
   };
 }
-module.exports = { validateAnswer, decodeAnswer };
+module.exports = { validateAnswer, decodeAnswer, sourceExcerpts };

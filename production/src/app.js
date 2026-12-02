@@ -413,7 +413,11 @@ export function createApp({
             "Incomplete citation pair": "incomplete_citation",
             "Invalid native Make output fields": "native_shape_mismatch",
           };
-          const reason = reasons[validationError.message] || "invalid_answer";
+          const reason = ["quote_mismatch", "unknown_source"].includes(
+            validationError.reason,
+          )
+            ? validationError.reason
+            : reasons[validationError.message] || "invalid_answer";
           logger(
             JSON.stringify({
               requestId,
