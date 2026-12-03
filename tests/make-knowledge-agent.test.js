@@ -71,6 +71,9 @@ test('native ask rejects empty questions before executing a model',async()=>{
  assert.ok(config.additionalSystemPrompt.includes('support-template.txt'));
  assert.ok(config.additionalSystemPrompt.includes('English technical terms'));
  assert.ok(!config.additionalSystemPrompt.includes('geheime sleutels'));
+ assert.ok(config.additionalSystemPrompt.includes(knowledge.sources.find(s=>s.id==='support-template').text.replace(/\n/g,'\\n')));
+ const large={sources:[{id:'support-template',text:'a'.repeat(16385)}]};
+ assert.ok(!agentRequestConfig('support-template.txt',large).additionalSystemPrompt.includes('a'.repeat(16385)));
  const r=await ask(async(method,url,body)=>{
   assert.deepEqual(body.config,config);
   return {jsonResponse:{status:'insufficient_context',answer:'Geen bewijs',source:'',quote:''}};
