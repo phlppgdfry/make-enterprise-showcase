@@ -1,0 +1,51 @@
+{
+  "startedAt": "2026-12-03T13:16:17.091Z",
+  "finishedAt": "2026-12-03T13:17:30.787Z",
+  "authorization": "Owner requested completion after limited exact-nine cleanup explanation",
+  "selectedItems": 9,
+  "deletedCount": 9,
+  "preflight": "Every selected item ID, creation timestamp, scope, size and returned empty data object rechecked before deletion",
+  "deleteMethod": "DELETE /hooks/{hookId}/incomings?confirmed=true with explicit ids only; no all flag",
+  "queues": [
+    {
+      "scenarioId": 8199345,
+      "before": 2,
+      "after": 0,
+      "selectedAbsent": true,
+      "unselectedPreserved": true,
+      "providerError": false
+    },
+    {
+      "scenarioId": 8199351,
+      "before": 3,
+      "after": 0,
+      "selectedAbsent": true,
+      "unselectedPreserved": true,
+      "providerError": false
+    },
+    {
+      "scenarioId": 8199353,
+      "before": 2,
+      "after": 0,
+      "selectedAbsent": true,
+      "unselectedPreserved": true,
+      "providerError": false
+    },
+    {
+      "scenarioId": 8199357,
+      "before": 2,
+      "after": 0,
+      "selectedAbsent": true,
+      "unselectedPreserved": true,
+      "providerError": false
+    }
+  ],
+  "scenarioBlueprintsAndActivationStatesUnchanged": true,
+  "scenarioRuns": 0,
+  "modelCalls": 0,
+  "crmWrites": 0,
+  "otherDataDeleted": false,
+  "earlierPreflightRateLimited": true,
+  "earlierPreflightDispatchedDeletes": 0,
+  "completionUsedPacedRequests": true
+}

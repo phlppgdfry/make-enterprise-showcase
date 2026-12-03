@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-03T13:15:04.087Z",
+  "source": "Actual Google Drive web download through approved owner account; downloaded file authenticated and restored locally",
+  "file": "release-20261203.sealed-backup.json",
+  "bytes": 214774,
+  "sha256": "a0cd71f4a65b78fbbdf6be597e04dc5de6dbe84f8c9a0fe540856a6b32d7b549",
+  "matchesOriginalEncryptedArtifact": true,
+  "cloudPrivateOwnerOnlyObserved": true,
+  "downloadCompletedInChrome": true,
+  "encryptionKeyUploaded": false,
+  "plaintextFileWritten": false,
+  "verified": true,
+  "mode": "isolated in-memory SQLite restore; no hosted writes",
+  "sourceCommit": "d06367afd0d14efaae55428d964dac12c081e626",
+  "backupCreatedAt": "2026-12-03T08:20:43.752Z",
+  "checksum": "09892381bc6025cc6dcd8d8042410bfcdbbfadde7b8e21372d3153c05232cbce",
+  "rows": {
+    "budget": 1,
+    "executions": 67,
+    "audit_events": 247,
+    "leads": 3,
+    "integration_cache": 2
+  },
+  "budget": {
+    "used_centi": 8772,
+    "limit_centi": 10000
+  },
+  "authenticatedEncryption": true
+}

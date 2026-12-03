@@ -19,6 +19,7 @@
   "plaintextFileWritten": false,
   "checkedAt": "2026-12-03T08:29:01.918Z",
   "storedArtifactVerified": true,
-  "offsiteRemoteRestoreVerified": false,
-  "encryptionKeyUploaded": false
+  "offsiteRemoteRestoreVerified": true,
+  "encryptionKeyUploaded": false,
+  "offsiteVerificationEvidence": "release-2.6.0-cloud-backup-restore.json"
 }

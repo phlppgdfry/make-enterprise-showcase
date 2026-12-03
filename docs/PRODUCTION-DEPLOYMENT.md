@@ -49,7 +49,7 @@ Run `npm run backup:verify -- /private/path/backup.json` with a trusted private 
 
 Application-level hosted recovery has now been verified in an owner-approved isolated private target. Follow [hosted recovery](HOSTED-RECOVERY.md); the existing target is already restored and cannot accept a newer snapshot. This does not establish managed D1 point-in-time recovery, full service failover or recovery objectives.
 
-Authenticated encryption and stored-artifact recovery use the [secure backup CLI](SECURE-BACKUP.md). A December 3 artifact was authenticated/restored locally and copied as encrypted bytes to the approved Drive sync folder; latest remote sync/download is not claimed. The owner will arrange independent key storage. Retention and recovery ownership remain open; automatic cleanup stays off.
+Authenticated encryption and stored-artifact recovery use the [secure backup CLI](SECURE-BACKUP.md). A December 3 artifact was authenticated/restored locally and copied as encrypted bytes to the approved Drive folder. The owner-private cloud copy was independently downloaded, checksum-matched and locally restored; [cloud-copy proof](evidence/release-2.6.0-cloud-backup-restore.json). The owner will arrange independent key storage. Retention and recovery ownership remain open; automatic cleanup stays off.
 
 ## Audit credentials and external scenario verification
 

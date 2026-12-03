@@ -30,5 +30,6 @@
   "payloadValuesPublished": false,
   "processing": 0,
   "deletions": 0,
-  "deletionApproval": "Requested for exact nine IDs; pending"
+  "deletionApproval": "Subsequently authorized and completed; see release-2.6.0-queue-cleanup.json",
+  "scope": "Historical read-only pre-cleanup observation; zero deletion count below refers to that inspection only"
 }

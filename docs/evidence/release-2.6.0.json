@@ -22,5 +22,15 @@
     "filesChecked": 251,
     "matches": 0,
     "scope": "CLI, operator, audit and raw/hex/base64 local backup key; encrypted runtime-only secrets not re-read"
+  },
+  "operationalCloseout": {
+    "date": "2026-12-03",
+    "queueCleanup": "release-2.6.0-queue-cleanup.json",
+    "downloadedCloudBackupRestore": "release-2.6.0-cloud-backup-restore.json",
+    "modelCalls": 0,
+    "scenarioRuns": 0,
+    "crmWrites": 0,
+    "publicHealthPassed": true,
+    "runtimeUnchanged": true
   }
 }
