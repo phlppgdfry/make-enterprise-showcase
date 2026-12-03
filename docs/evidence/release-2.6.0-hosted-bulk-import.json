@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-02T15:04:23.143Z",
+  "target": "https://make-enterprise-recovery-phlppgdfry.kippieg.chatgpt.site",
+  "runtimeCommit": "c2e0ea2e74e820ef5cd10a42a9aaae42da841afd",
+  "source": "actual private Cloudflare D1 JSON bulk import; synthetic test records only",
+  "verified": true,
+  "syntheticRows": 1000,
+  "importStatements": 2,
+  "duplicateProbeReplayed": true,
+  "originalSnapshotChecksumUnchanged": true,
+  "originalSnapshotRowsUnchanged": true,
+  "originalSnapshotBudgetUnchanged": true,
+  "productionWrites": 0,
+  "encryptionKeyUploaded": false,
+  "modelCalls": 0,
+  "crmWrites": 0
+}

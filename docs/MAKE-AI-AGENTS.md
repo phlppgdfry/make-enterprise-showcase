@@ -2,7 +2,7 @@
 
 ## Standalone knowledge assistant now deployed
 
-A separate **Make Repo Kennisagent** has been provisioned and tested using Make's published AI Agents API, with seven pinned real repository documents and no mutation tools. Seven cloud acceptance cases passed. See the [agent guide](../agents/repository/README.md) and [live evidence](../agents/repository/live-verification.json). It does not require a hosted Node API.
+A separate **Make Repo Kennisagent** has been provisioned and tested using Make's published AI Agents API, with seven pinned real repository documents and no mutation tools. Current acceptance covers eight cases using seven baseline passes and a successful targeted archive-retrieval retest; see [current acceptance](PRODUCTION-ACCEPTANCE.md). See the [agent guide](../agents/repository/README.md) and [live evidence](../agents/repository/live-verification.json). It does not require a hosted Node API.
 
 This standalone agent is distinct from the optional native New-module drafting integration described below. That support gateway integration is still a configuration guide, not a newly deployed scenario.
 

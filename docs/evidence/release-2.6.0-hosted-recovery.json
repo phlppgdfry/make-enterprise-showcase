@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-01T20:36:02.531Z",
+  "targetOrigin": "https://make-enterprise-recovery-phlppgdfry.kippieg.chatgpt.site",
+  "target": "owner-private isolated Sites D1; separate RECOVERY_DB binding",
+  "source": "actual authenticated decryption of final stored AES-GCM artifact and real hosted restore",
+  "anonymousStatus": 401,
+  "missingApplicationCredentialStatus": 401,
+  "targetInitiallyEmpty": true,
+  "tamperedBackupRejected": true,
+  "restoreHttpStatus": 201,
+  "restoreMilliseconds": 1881,
+  "sourceCommit": "b9f39d47d8d550789c11db485a4a5d69a60d16a8",
+  "backupCreatedAt": "2026-12-01T15:37:27.100Z",
+  "expectedChecksum": "a48439f0e0a9c3af0d03db793b93ccf2d48b2aec8bfc8b51311b924ca146a9de",
+  "observedChecksum": "a48439f0e0a9c3af0d03db793b93ccf2d48b2aec8bfc8b51311b924ca146a9de",
+  "rows": {
+    "budget": 1,
+    "executions": 54,
+    "audit_events": 190,
+    "leads": 3,
+    "integration_cache": 2
+  },
+  "budget": {
+    "used_centi": 6202,
+    "reserved_centi": 0,
+    "limit_centi": 7500
+  },
+  "replayVerified": true,
+  "differentSnapshotRejected": true,
+  "allRestoredDataChecksumVerified": true,
+  "productionDatabaseBound": false,
+  "productionIntegrationCredentialsConfigured": false,
+  "encryptionKeyUploaded": false,
+  "plaintextFileWritten": false,
+  "modelCalls": 0,
+  "crmWrites": 0
+}

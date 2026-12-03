@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-12-02T08:57:28.089Z",
+  "changes": [
+    {
+      "scenarioId": 8199345,
+      "moduleId": 4,
+      "before": "slack:CreateMessage",
+      "after": "http:MakeRequest",
+      "beforeVersion": 2,
+      "afterVersion": 3,
+      "activeStatePreserved": true,
+      "allOtherModulesAndRoutingPreserved": true,
+      "credentialReferenceOnly": true,
+      "fixedAuditEndpoint": true,
+      "redirectsDisabled": true
+    },
+    {
+      "scenarioId": 8199351,
+      "moduleId": 5,
+      "before": "slack:CreateMessage",
+      "after": "http:MakeRequest",
+      "beforeVersion": 2,
+      "afterVersion": 3,
+      "activeStatePreserved": true,
+      "allOtherModulesAndRoutingPreserved": true,
+      "credentialReferenceOnly": true,
+      "fixedAuditEndpoint": true,
+      "redirectsDisabled": true
+    },
+    {
+      "scenarioId": 8199353,
+      "moduleId": 3,
+      "before": "slack:CreateMessage",
+      "after": "http:MakeRequest",
+      "beforeVersion": 2,
+      "afterVersion": 3,
+      "activeStatePreserved": true,
+      "allOtherModulesAndRoutingPreserved": true,
+      "credentialReferenceOnly": true,
+      "fixedAuditEndpoint": true,
+      "redirectsDisabled": true
+    }
+  ],
+  "scenarioExecutions": 0,
+  "modelCalls": 0,
+  "externalMessagesSent": 0
+}

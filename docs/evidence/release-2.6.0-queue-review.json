@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-03T08:12:30.305Z",
+  "method": "Official Make queue list and individual item GETs; no processing/deletion",
+  "scenarios": [
+    {
+      "scenarioId": 8199345,
+      "count": 2,
+      "everyReturnedDataObjectEmpty": true,
+      "oldestCreated": "2026-11-04T17:55:06.521Z"
+    },
+    {
+      "scenarioId": 8199351,
+      "count": 3,
+      "everyReturnedDataObjectEmpty": true,
+      "oldestCreated": "2026-11-04T17:55:06.479Z"
+    },
+    {
+      "scenarioId": 8199353,
+      "count": 2,
+      "everyReturnedDataObjectEmpty": true,
+      "oldestCreated": "2026-11-04T17:55:06.481Z"
+    },
+    {
+      "scenarioId": 8199357,
+      "count": 2,
+      "everyReturnedDataObjectEmpty": true,
+      "oldestCreated": "2026-11-04T17:55:06.503Z"
+    }
+  ],
+  "payloadValuesPublished": false,
+  "processing": 0,
+  "deletions": 0,
+  "deletionApproval": "Requested for exact nine IDs; pending"
+}

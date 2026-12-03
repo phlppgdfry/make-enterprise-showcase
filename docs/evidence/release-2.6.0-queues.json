@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-12-02T09:19:25.566Z",
+  "hooks": [
+    {
+      "id": 3989209,
+      "scenarioId": 8199345,
+      "queueCount": 2,
+      "enabled": true,
+      "gone": false,
+      "keyCount": 0
+    },
+    {
+      "id": 3989280,
+      "scenarioId": 8199349,
+      "queueCount": 0,
+      "enabled": true,
+      "gone": false,
+      "keyCount": 0
+    },
+    {
+      "id": 3989325,
+      "scenarioId": 8199351,
+      "queueCount": 3,
+      "enabled": true,
+      "gone": false,
+      "keyCount": 0
+    },
+    {
+      "id": 3989328,
+      "scenarioId": 8199353,
+      "queueCount": 2,
+      "enabled": true,
+      "gone": false,
+      "keyCount": 0
+    },
+    {
+      "id": 3989330,
+      "scenarioId": 8199357,
+      "queueCount": 2,
+      "enabled": true,
+      "gone": false,
+      "keyCount": 0
+    }
+  ],
+  "queueChanges": 0,
+  "activationChanges": 0
+}

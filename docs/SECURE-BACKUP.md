@@ -31,10 +31,17 @@ Keep the generated 32-byte key separate from the encrypted backup. Do not commit
 
 The authorized local release verification uses a key in the owner's private configuration directory and an encrypted artifact in ignored `exports/secure-backups`. Neither is committed. No new cloud account, paid storage, external message, cleanup job or deletion schedule is created.
 
-The export retains the existing limits of 1,000 rows/table and a five-MB table payload. Encryption adds bounded overhead; it does not remove those limits. Application-level recovery verifies schema, every restored row count and the lifetime credit ledger. A future hosted restore must preserve the ledger and run in an approved isolated destination first; this tool does not provide a D1 restore API.
+The export retains the existing limits of 1,000 rows/table and a five-MB table payload. Encryption adds bounded overhead; it does not remove those limits. Application-level recovery verifies schema, every restored row count and the lifetime credit ledger. The separately deployed recovery Worker has now verified an isolated hosted restore preserving the ledger; this encryption CLI itself never performs hosted restore. See [hosted recovery](HOSTED-RECOVERY.md).
 
 References: [Node.js authenticated encryption](https://nodejs.org/docs/latest-v24.x/api/crypto.html), [deployment/recovery operations](PRODUCTION-DEPLOYMENT.md).
 
 ## Approved offsite delivery — 1 December 2026
 
 The owner approved an encrypted copy to the existing personal Drive account's private **Make Enterprise Backups** folder. The final encrypted artifact was copied through the authenticated desktop sync client, local bytes/checksum matched, and the cloud preview showed **private to owner only**. The key remained on the Mac. No sharing, storage purchase or automatic backup/deletion schedule was created. This manual delivery is separate from the CLI, which never uploads. Remote downloaded-byte verification and independent key escrow are not claimed. [Current evidence](evidence/release-2.5.0-drive-backup.json).
+
+
+## December 3 snapshot and owner key handoff
+
+The latest stored AES-GCM artifact authenticated and restored locally with 67 executions, 247 audit events and the preserved 8772/10000 credit ledger. Its encrypted bytes were copied to the approved Drive sync folder and locally checksum-verified. Latest remote sync completion or separately downloaded-copy restore is not claimed. [Backup verification](evidence/release-2.6.0-backup.json), [copy evidence](evidence/release-2.6.0-drive-copy.json).
+
+The owner chose to arrange a separate password-manager or second-device copy. Use the existing raw 32-byte `backup.key` file under the owner's private `~/.config/make-enterprise-showcase/` directory; do not generate a replacement, display it, place it in Git/chat, or store it alongside Drive ciphertext. Use the password manager's secure file attachment/import facility, or an offline second device with approved access. Confirm that the file can be recovered independently and used with `backup:secure verify` on a stored artifact before marking custody complete. Neither that copy nor an independent-device drill has been verified by this release. Agree recovery ownership and retention separately; no automated deletion is activated.

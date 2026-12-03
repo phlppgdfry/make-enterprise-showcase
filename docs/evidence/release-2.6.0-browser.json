@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-03T08:17:02.506Z",
+  "runtimeCommit": "d06367afd0d14efaae55428d964dac12c081e626",
+  "answerRuntimeCommit": "f32a1eb32c36e3ca06365fe5f3ba514d1287ac72",
+  "source": "actual public Chromium browser and backend; real stored Make answer replay; no provider mocks",
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "currentCitationRendered": true,
+  "executionId": "a8883545-d76c-474e-a07f-d0a2d97be3ac",
+  "replayed": true,
+  "meteredModelCalls": 0,
+  "crmWrites": 0,
+  "operatorKeyClearedOnLock": true,
+  "privateCreditLimitVisibleAfterUnlock": true,
+  "privateCreditStateClearedOnLock": true,
+  "horizontalMobileOverflow": false,
+  "pageErrors": [],
+  "networkFailures": []
+}

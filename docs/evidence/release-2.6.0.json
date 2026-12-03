@@ -1,0 +1,26 @@
+{
+  "runtimeCommit": "d06367afd0d14efaae55428d964dac12c081e626",
+  "siteArtifactCommit": "559fab3408bbd3bffbc63148039a4b0e37e14679",
+  "siteVersion": 24,
+  "environmentRevision": 4,
+  "deploymentId": "appgdep_6b11249fb2a48191b2ba8ccafb07051a",
+  "deploymentStatus": "succeeded",
+  "deploymentVerifiedAt": "2026-12-03T08:13:31.489937+00:00",
+  "url": "https://make-enterprise-workbench-phlppgdfry.kippieg.chatgpt.site",
+  "nodeTests": 142,
+  "browserChecks": 14,
+  "dependencyVulnerabilities": 0,
+  "ci": {
+    "validate": "https://github.com/phlppgdfry/make-enterprise-showcase/actions/runs/47063917821",
+    "browser": "https://github.com/phlppgdfry/make-enterprise-showcase/actions/runs/47063917802",
+    "pages": "https://github.com/phlppgdfry/make-enterprise-showcase/actions/runs/47063915034",
+    "publicHealth": "https://github.com/phlppgdfry/make-enterprise-showcase/actions/runs/47067281581"
+  },
+  "allOperationalLegacyScenariosVerified": false,
+  "publicHealthResult": "success",
+  "knownCredentialScan": {
+    "filesChecked": 251,
+    "matches": 0,
+    "scope": "CLI, operator, audit and raw/hex/base64 local backup key; encrypted runtime-only secrets not re-read"
+  }
+}

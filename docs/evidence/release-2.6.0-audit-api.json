@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-02T09:01:57.108Z",
+  "source": "manual authenticated API probe, not a Make execution",
+  "writeVerified": true,
+  "idempotentReplayVerified": true,
+  "readbackVerified": true,
+  "privilegedRoutesDenied": true,
+  "externalMessagesSent": 0,
+  "modelCalls": 0,
+  "crmWrites": 0,
+  "receiptId": "scenario-b736bc31759ef8c46f32c48e82a1530bb007886c4155af6c845a702503d1f46c",
+  "budget": {
+    "allocatedCredits": 62.02,
+    "approvedLimitCredits": 75,
+    "remainingAllocationCredits": 12.98,
+    "ownerApprovedCapCredits": 75,
+    "normalReservationCredits": 7,
+    "verificationReservationCredits": 5
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-12-02T09:53:35.813Z",
+  "source": "actual isolated Make HTTP scenario -> production Worker -> D1 audit; no provider mocks",
+  "scenarioId": 8930340,
+  "executionId": "6844326b7f4241e3988261b6371cdc3a",
+  "status": 1,
+  "operations": 1,
+  "reportedCenticredits": 100,
+  "receiptId": "scenario-9b7a85f9ffc8e43e994074007949d1f541f9f71e977365375d45d88fe6eef9e7",
+  "auditReadbackVerified": true,
+  "legacyScenarioExecuted": false,
+  "legacyQueuesTouched": false,
+  "externalMessagesSent": 0,
+  "crmWrites": 0,
+  "modelCalls": 0,
+  "initialProviderRead": "EXECUTION_START without final status; no paid retry; completion verified in later read",
+  "allocation": {
+    "verificationId": "showcase-isolated-audit-20261202",
+    "reservedCredits": 6,
+    "replayed": false,
+    "modelCalls": 0,
+    "scenarioRuns": 0,
+    "providerUsage": "unknown; reservation retained until a separate reviewed reconciliation",
+    "budget": {
+      "used_centi": 6802,
+      "limit_centi": 7500
+    }
+  },
+  "settlement": {
+    "verificationId": "showcase-isolated-audit-20261202",
+    "executionId": "6844326b7f4241e3988261b6371cdc3a",
+    "reportedCenticredits": 100,
+    "replayed": false,
+    "source": "operator-reviewed external Make receipt",
+    "budget": {
+      "used_centi": 6302,
+      "limit_centi": 7500
+    }
+  },
+  "duplicateSettlementReplayed": true,
+  "ledger": {
+    "allocatedCredits": 63.02,
+    "approvedLimitCredits": 75,
+    "remainingAllocationCredits": 11.98,
+    "ownerApprovedCapCredits": 75,
+    "normalReservationCredits": 7,
+    "verificationReservationCredits": 5
+  },
+  "probeInactiveAfterRun": true
+}

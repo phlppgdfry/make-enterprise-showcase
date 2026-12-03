@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-02T08:31:58.886Z",
+  "keyId": 290520,
+  "name": "Make Enterprise Showcase Audit",
+  "type": "apikeyauth",
+  "created": true,
+  "storage": "Make credential keychain; HTTP v4 API key legacy credential reference",
+  "header": "Authorization",
+  "credentialInBlueprint": false,
+  "endpoint": "https://make-enterprise-workbench-phlppgdfry.kippieg.chatgpt.site/api/scenarios/audit",
+  "serverPermissions": [
+    "append bounded audit events for five showcase scenario IDs"
+  ],
+  "aiPermission": false,
+  "crmPermission": false,
+  "readPermission": false,
+  "modelCalls": 0
+}

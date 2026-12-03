@@ -6,34 +6,26 @@ A traceable automation showcase by Philippe Godfroy: ask an actual Make knowledg
 
 [**Open the operational application**](https://make-enterprise-workbench-phlppgdfry.kippieg.chatgpt.site) · [Health](https://make-enterprise-workbench-phlppgdfry.kippieg.chatgpt.site/api/health) · [Current status and remaining work](docs/PRODUCTION-READINESS.md) · [Reference lab](https://phlppgdfry.github.io/make-enterprise-showcase/)
 
-## Version 2.5
+## Version 2.6
 
-Version 2.5 adds private credit readiness in the operator interface and an explicitly authorized 75-credit total cap. The protected approval operation preserves lifetime spending and audits the one-time increase. The source refresh and production acceptance are recorded separately after live verification; no purchase or automatic cleanup is introduced.
+Version 2.6 adds a real Make-to-D1 audit adapter, a private isolated hosted recovery service, bounded bulk imports and an owner-approved 100-credit total with prior spending preserved. Three legacy Slack modules now use internal audit registration. A one-operation isolated Make probe verified delivery without executing queued business workflows or sending messages.
 
-Patch 2.4.2 adds authenticated AES-256-GCM backup files with isolated recovery verification ([secure backup CLI](docs/SECURE-BACKUP.md)). A separate operator-only fixed release probe reserves five credits and limits output to 1,200 tokens and one model iteration; normal arbitrary questions still reserve seven. The owner-approved lifetime allowance is now 75; the reviewed approval preserves previous spend. `npm run smoke:agent` and `npm run audit:make` default to plans; explicit `--live` is required for their documented network behavior. The scenario audit is read-only and never executes a scenario.
+Named archive questions now receive bounded full source text from the same immutable commits used by the independent citation validator, alongside native Make retrieval. This fixes the Dutch tenant-boundary question without changing the seven uploaded documents, stored agent permissions or citation checks. The eight acceptance cases are covered by seven baseline passes plus the successful targeted retest; this is not represented as eight fresh calls on the final runtime.
 
-Version 2.4 adds a server-side HubSpot adapter and a confirmation-gated test-contact workspace. It validates destination readback, handles duplicates without overwriting, retains ambiguous writes for review and rejects customer/unowned records. See [HubSpot setup and verification](docs/HUBSPOT-INTEGRATION.md). Desktop/mobile browser acceptance is now a separate GitHub Actions gate; provider fixtures are distinguished from live integration proof.
-
-Patch 2.4.1 preserves the seven uploaded archive documents and supplies a separate current-release source directly in the agent instructions. Both source versions use immutable GitHub URLs and independent quote validation. Controlled updates refuse unexpected archive IDs/tools and modify only the existing agent's instructions, not its tools or documents. Current operational questions reject historical source versions; the production build preserves and tests source-version metadata. Eight real current-version cases passed. Release model acceptance uses the backend's unchanged credit ledger; it does not bypass the allowance through direct unbudgeted API calls.
-
-Patch 2.3.1 closes expired-idempotency result disclosure, bounds Make response consumption while streaming, and extends free public monitoring to icons, the manifest and protected read endpoints. [Current readiness and prioritized completion criteria](docs/PRODUCTION-READINESS.md) distinguish the finished public showcase from integrations still requiring external configuration.
-
-The interface now includes an interactive architecture explorer, a consistent workflow icon set, SVG/ICO/touch icons, a social preview, sample questions and readable execution receipts with JSON downloads. Exploring a diagram never runs a model. Locking or failing a new login clears private results and prevents late responses from repopulating them.
-
-Operators can download a private, consistent database snapshot and validate it with `npm run backup:verify -- /private/path/backup.json`. The verifier restores into isolated in-memory SQLite, checks the checksum, row counts and credit ledger, and never writes to the hosted database. Managed cloud restore remains unverified. See [version 2.3 verification](docs/RELEASE-2.3.0.md).
+The responsive interface includes architecture exploration, workflow icons, favicon/touch/share assets, source links, private execution receipts, confirmed HubSpot test actions and an operator-only scenario audit view. Locking clears private results and prevents late responses from restoring them. [Release acceptance](docs/PRODUCTION-ACCEPTANCE.md) records exact runtime identity, earlier failures and remaining prerequisites.
 
 ## Actual capabilities
 
 | Capability | Operational behavior | Boundary |
 | --- | --- | --- |
-| Repository knowledge | Browser → authenticated backend → existing Make Repo Kennisagent → validated citations | Seven archive documents at `885c72b6a247ef9f9aabe7bc540339888397f403`, plus a separate current-release source at `21dad08c5aaed036a2057e6f993911d3b051d776`; both use immutable citations |
+| Repository knowledge | Browser → authenticated backend → existing Make Repo Kennisagent → validated citations | Seven archive documents at `885c72b6a247ef9f9aabe7bc540339888397f403`, plus a separate current-release source at `5a19c13ef21ee5891bbb26ffb87a2bdcfabc8f1f`; both use immutable citations |
 | Company research | Actual HTTPS homepage metadata, robots checks, source excerpts and observation time | Approved domains only; no invented contacts, emails, fit scores or independently verified firmographics |
 | Execution ledger | D1 persistence, request IDs, audit events, idempotency and uncertain-state handling | Single operator; seven-day retrieval period; physical retention purge is operator-triggered |
-| Credit control | Server-side allocation, provider usage receipts and atomic reconciliation | Explicitly approved 75-credit total; preserved spend, no purchases or automatic model retries |
+| Credit control | Server-side allocation, provider usage receipts and atomic reconciliation | Explicitly approved 100-credit total; preserved spend, no purchases or automatic model retries |
 | Integration inspection | Read-only inspection of the real agent and existing scenarios | Detailed inventory and execution history require operator access |
 | CRM | HubSpot create/find/read/update adapter with confirmed writes and destination readback | Operator-only, application-marked test contacts; no customer writes, messages, enrollment or deletions |
 
-Release **2.5.0** has **133 passing Node tests and 12 desktop/mobile browser checks**. Eight fresh current-runtime Make acceptance cases, a real HubSpot test-contact create/find/update/readback, fresh website research and public desktop/mobile acceptance passed. Lifetime verification use is **62.02/75 credits**, leaving **12.98**, including failed attempts. The approved quota increase preserved existing spend; no credits were purchased. A private encrypted Drive backup and received GitHub incident-test email are verified. [Current acceptance](docs/PRODUCTION-ACCEPTANCE.md) contains receipts, exact runtime identity and the remaining hosted-recovery, scenario and key-custody prerequisites.
+Release **2.6.0** has **142 passing Node tests and 14 desktop/mobile browser checks**. Final-runtime public browser acceptance, existing marked HubSpot contact readback, public health/security checks and runtime GitHub Actions passed. All eight agent acceptance cases are verified with explicitly recorded baseline/retest provenance. The ledger records **87.72/100 credits**, leaving **12.28**, including failed attempts. No credits were purchased. Hosted application-level recovery passed; full customer operations and all five legacy workflows remain unverified. [Exact remaining work](docs/PRODUCTION-READINESS.md).
 
 ## Architecture
 
@@ -81,14 +73,15 @@ For the original synthetic lab, run `npm start` and open `http://127.0.0.1:4173`
 | `HUBSPOT_ACCESS_TOKEN` | Approved contact-only HubSpot key; encrypted runtime secret |
 | `HUBSPOT_PORTAL_ID` | Selected account, stored in runtime configuration |
 | `CRM_MODE` | Must be `test-only`; customer operations are not enabled |
+| `SCENARIO_AUDIT_KEY` | Encrypted append-only credential for five bounded scenario audit identities |
 
-The owner approved secure runtime storage, the contact-only HubSpot key and at most 75 existing Make credits total. No credentials are in source control. The operator key remains in ignored, owner-readable `exports/production-operator-key.txt`. HubSpot credentials are not provided to local preview or CI.
+The owner approved secure runtime storage, the contact-only HubSpot key and at most 100 existing Make credits total. No credentials are in source control. The operator key remains in ignored, owner-readable `exports/production-operator-key.txt`. HubSpot credentials are not provided to local preview or CI.
 
 ## Verification and deployment
 
 ```bash
-npm run test:all          # 132 Node tests, local experiments and static blueprint audit
-npm run test:browser      # 10 desktop/mobile UI checks with local provider fixtures
+npm run test:all          # 142 Node tests, local experiments and static blueprint audit
+npm run test:browser      # 14 desktop/mobile UI checks with local provider fixtures
 npm run format:check     # Production source formatting
 npm run build:production # Bundle Worker and public assets
 npm run smoke:production # Actual public checks; no metered AI calls
@@ -101,10 +94,10 @@ See [deployment, environment setup and rollback](docs/PRODUCTION-DEPLOYMENT.md),
 
 ## Existing Make resources
 
-The existing agent is reused; no duplicate agent or scenario was created. Its seven knowledge documents and read-only permissions are preserved. Five existing scenarios were inspected without changing or executing them. The active webhook/datastore example is not a verified DLQ or exactly-once system; inactive support, CRM, ETL and knowledge scenarios remain templates requiring their own configuration.
+The existing agent is reused, with all seven archive documents and read-only permissions preserved. Three existing Slack modules were migrated to internal audit. One separate manual-only audit probe was created for safe isolated verification and is inactive. The five original workflows were not executed as part of this release; their remaining provider, datastore, destination and queue prerequisites are documented in [legacy readiness](docs/LEGACY-SCENARIO-READINESS.md).
 
 The older blueprint deployment tooling still defaults to a plan and requires explicit selection and configuration for writes. The incomplete legacy datastore provisioner no longer claims successful schema provisioning. SDK sketches and earlier audit scores remain historical material, not supported production services.
 
 ## Limits before real customer operations
 
-CRM is restricted to confirmed, application-marked test contacts in the authorized HubSpot account. Customer operations require individual access governance and an approved business schema. Research provides self-published website metadata, not contact discovery. The seven uploaded documents are historical; a separate immutable release addendum supplies current capabilities. Live health/status remain authoritative for runtime identity. The dedicated Make token is organization-bound with agent read/write and scenario read only; agent-write is required by Make for inference and is broader than the agent’s read-only application role. Physical retention remains manual at the owner’s request. Continuous customer operations also need approved backup custody/recovery and operational ownership. Managed D1 point-in-time recovery and a cloud restore drill remain unverified; this showcase is not represented as an unrestricted enterprise production system.
+CRM is restricted to confirmed, application-marked test contacts in the authorized HubSpot account. Customer operations require individual access governance and an approved business schema. Research provides self-published website metadata, not contact discovery. The seven uploaded documents are historical; a separate immutable release addendum supplies current capabilities. Live health/status remain authoritative for runtime identity. The dedicated Make token is organization-bound with agent read/write and scenario read only; agent-write is required by Make for inference and is broader than the agent’s read-only application role. Physical retention remains manual at the owner’s request. Continuous customer operations also need approved backup custody/recovery and operational ownership. An isolated hosted application restore is verified; managed D1 point-in-time recovery and full traffic failover remain unverified; this showcase is not represented as an unrestricted enterprise production system.
